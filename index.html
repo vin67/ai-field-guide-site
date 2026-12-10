@@ -6,7 +6,7 @@
 <title>AI Field Guide for architects</title>
 <meta name="description" content="Practical AI for architects in 22 short sessions, in three tracks: the foundations (prompting, reusable skills, why AI gets it wrong, grounding with RAG), skills in depth, and architecture practice, from keeping your own judgement to MCP, agents and build, buy or generate. Works with any AI assistant.">
 <meta name="author" content="Vinod Ralh">
-<meta name="generator" content="fg build 5.3.4">
+<meta name="generator" content="fg build 5.3.5">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1a2c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -349,7 +349,11 @@ textarea.fg-input { min-height: 7.5rem; resize: vertical; font-family: var(--fg-
 
 /* ---------- Worked example: a boxed walk-through with its own heading strip ----------
  * Usage: <section class="fg-example"><p class="fg-example__head">Worked example</p>
- *        <h4>What it shows</h4> … </section> */
+ *        <h4>What it shows</h4> … </section>
+ * Parts: one box per part, with <h4><span class="fg-example__n">1</span> …</h4>; cases go in
+ *        <details class="fg-example__task"><summary class="fg-example__task-head"><h5>…</h5>
+ *        fg-chip outcome</summary> with fg-example__label and fg-example__quote inside; a part
+ *        can end with <p class="fg-example__result">. */
 .fg-example { margin: var(--fg-space-6) 0; border: var(--fg-line-strong); border-radius: var(--fg-radius-m); background: var(--fg-sheet); overflow: hidden; }
 .fg-example > * { margin-left: var(--fg-space-4); margin-right: var(--fg-space-4); }
 .fg-example > :last-child { margin-bottom: var(--fg-space-4); }
@@ -358,8 +362,45 @@ textarea.fg-input { min-height: 7.5rem; resize: vertical; font-family: var(--fg-
   border-bottom: var(--fg-line); background: var(--fg-marker-wash); color: var(--fg-marker-ink);
   font: 700 var(--fg-size-xs)/1.3 var(--fg-font-ui); letter-spacing: 0.06em; text-transform: uppercase;
 }
-.fg-example > h4:first-of-type { margin-top: 0; }
+.fg-example > :is(h3, h4):first-of-type { margin-top: 0; }
 .fg-example > .fg-figure { margin-left: var(--fg-space-4); margin-right: var(--fg-space-4); }
+/* A worked example in parts: consecutive boxes sit closer, each part numbered. */
+.fg-example + .fg-example { margin-top: var(--fg-space-4); }
+.fg-example > h4:has(.fg-example__n) { display: flex; gap: var(--fg-space-3); align-items: baseline; font-size: var(--fg-size-l); }
+.fg-example__n {
+  flex: 0 0 1.75rem; display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border: 1.5px solid var(--fg-marker-line); border-radius: 50%; background: var(--fg-marker-wash); color: var(--fg-marker-ink);
+  font: 700 var(--fg-size-xs) var(--fg-font-ui); transform: translateY(-0.1em);
+}
+/* One case inside a worked example, as an expandable box: the summary shows its name and
+ * outcome; inside are labelled prompt, checks and result. */
+.fg-example__task { margin-top: var(--fg-space-3); margin-bottom: var(--fg-space-3); border: var(--fg-line); border-left: 3px solid var(--fg-blue); border-radius: var(--fg-radius-s); background: var(--fg-blue-wash); }
+.fg-example__task > summary { display: flex; align-items: center; gap: var(--fg-space-3); min-height: 44px; padding: var(--fg-space-3) var(--fg-space-4); cursor: pointer; list-style: none; }
+.fg-example__task > summary::-webkit-details-marker { display: none; }
+.fg-example__task > summary::before {
+  content: ""; flex: 0 0 0.6rem; height: 0.6rem;
+  border-right: 2px solid var(--fg-blue); border-bottom: 2px solid var(--fg-blue);
+  transform: rotate(-45deg); transition: transform 0.15s;
+}
+.fg-example__task[open] > summary::before { transform: rotate(45deg); }
+.fg-example__task[open] > summary { border-bottom: var(--fg-line); }
+.fg-example__task > summary:hover { background: var(--fg-sheet); }
+.fg-example__task > summary:focus-visible { outline: none; box-shadow: var(--fg-focus); }
+.fg-example__task h5 { flex: 1; margin: 0; font: 700 var(--fg-size-m)/1.3 var(--fg-font-text); }
+.fg-example__task > :not(summary) { margin-left: var(--fg-space-4); margin-right: var(--fg-space-4); }
+.fg-example__task ol { margin-top: 0; margin-bottom: 0; }
+.fg-example__marks { display: inline-flex; flex-wrap: wrap; gap: var(--fg-space-1); margin-left: var(--fg-space-2); vertical-align: 0.1em; }
+.fg-example__task > :last-child { margin-bottom: var(--fg-space-4); }
+.fg-example__label { margin: var(--fg-space-3) 0 var(--fg-space-1); font: 700 var(--fg-size-xs)/1.3 var(--fg-font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-ink-soft); }
+.fg-example__quote { margin: 0; padding: var(--fg-space-2) var(--fg-space-3); border-left: 3px solid var(--fg-marker-line); background: var(--fg-sheet); font: var(--fg-size-s)/1.55 var(--fg-font-mono); overflow-wrap: anywhere; }
+.fg-example__result { padding: var(--fg-space-3) var(--fg-space-4); border: var(--fg-line); border-radius: var(--fg-radius-s); background: var(--fg-paper); }
+.fg-example__result .fg-chip { margin-right: var(--fg-space-2); }
+/* Chip: a short outcome label. data-tone: right, wrong, input (highlight), soft; default is plain. */
+.fg-chip { display: inline-block; padding: 0.05rem var(--fg-space-3); border: 1px solid var(--fg-rule); border-radius: 999px; background: var(--fg-sheet); color: var(--fg-ink); font: 700 var(--fg-size-xs)/1.5 var(--fg-font-ui); white-space: nowrap; }
+.fg-chip[data-tone="right"] { border-color: var(--fg-green); background: var(--fg-green-wash); color: var(--fg-green); }
+.fg-chip[data-tone="wrong"] { border-color: var(--fg-red); background: var(--fg-red-wash); color: var(--fg-red); }
+.fg-chip[data-tone="input"] { border-color: var(--fg-marker-line); background: var(--fg-marker-wash); color: var(--fg-marker-ink); }
+.fg-chip[data-tone="soft"] { border-style: dashed; color: var(--fg-ink-soft); }
 
 /* ---------- Going deeper and Architect's view: two kinds of optional reading ----------
  * Going deeper (highlighter, bulb) is technical: how it works, techniques, evidence.
@@ -8599,7 +8640,7 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
 
 <section class="fg-phase">
 <h3><span class="fg-phase__n">1</span> Give your verdict</h3>
-<p>First, close the loop from step <a href="#would-you-ship-it">5.1</a>. Use what you measured in the last three steps, and decide with this rule. It’s also in the kit, so you can use it again on other skills. If those steps were weeks ago, the worked example below takes you through it with our results.</p>
+<p>First, close the loop from step <a href="#would-you-ship-it">5.1</a>. Use what you measured in the last three steps, and decide with this rule. It’s also in the kit, so you can use it again on other skills.</p>
 <div class="fg-table">
 <table><thead><tr><th>Verdict</th><th>When</th></tr></thead><tbody>
 <tr><td><strong>Keep</strong></td><td>It meets both trigger minimums, passes more checks than no skill on at least one task, and is worse on none.</td></tr>
@@ -8615,9 +8656,12 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
 </ul>
 <p class="fg-fineprint">This rule is our suggestion, not a standard. If your context calls for a different one, change it before your next round of tests, not after you’ve seen the results.</p>
 
+<p>Next, a worked example applies the rule to the skill you’ve been testing, in three parts. Then you give yours.</p>
+</section>
+
 <section class="fg-example">
 <p class="fg-example__head">Worked example</p>
-<h4>The verdict on this skill</h4>
+<h3>The verdict on this skill</h3>
 <p>Here’s the rule applied to the skill you’ve been testing: <strong>entity-definition-review</strong>, as your colleague submitted it in step <a href="#would-you-ship-it">5.1</a>.</p>
 <p>In step <a href="#test-when-it-fires">5.2</a> you tried it in two versions. They have the same instructions and differ only in the description, the line the assistant reads to decide whether to use the skill:</p>
 <ul>
@@ -8628,56 +8672,14 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
 <p>If it’s no longer installed, add it again the way you did in step <a href="#test-when-it-fires">5.2</a>, or paste it at the top of a new chat.</p>
 <fg-prompt source="eval-flawed-skill" label="Version A / SKILL.md, as submitted" copy-label="Copy version A" filename="SKILL.md"></fg-prompt>
 </details>
-<p>Where we have results from our own dry run, we use them. Where we don’t, we say so.</p>
-<figure class="fg-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" role="img" aria-labelledby="fig-eval-verdict-scorecard-title fig-eval-verdict-scorecard-desc"><defs><marker id="fig-eval-verdict-scorecard-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
-  <title id="fig-eval-verdict-scorecard-title">The worked example's results</title>
-  <desc id="fig-eval-verdict-scorecard-desc">Two parts. Firing, from step 5.2, an illustration rather than a measured result: the skill fired on 9 of the 10 requests that should fire, meeting a minimum of 8, but stayed out of only 5 of the 10 near misses, below a minimum of 8. Beating no skill, from steps 5.3 and 5.4, from our dry run: on Task 1, the stored record, the skill passed 2 of 3 checks and no skill 1 of 3, so the skill wins. On Task 2, the missing facts, both passed 1 of 3, a tie. Task 3 was not recorded.</desc>
-  <text class="t-small t-bold t-soft" x="0" y="14">Fires correctly? Step 5.2</text>
-  <text class="t-small t-bold" x="0" y="42">Should fire: fired on</text>
-  <circle class="fill-right" cx="8" cy="64" r="7"/><circle class="fill-right" cx="26" cy="64" r="7"/><circle class="fill-right" cx="44" cy="64" r="7"/><circle class="fill-right" cx="62" cy="64" r="7"/><circle class="fill-right" cx="80" cy="64" r="7"/><circle class="fill-right" cx="98" cy="64" r="7"/><circle class="fill-right" cx="116" cy="64" r="7"/><circle class="fill-right" cx="134" cy="64" r="7"/><circle class="fill-right" cx="152" cy="64" r="7"/><circle class="ln ln-ink" cx="170" cy="64" r="7"/>
-  <text class="t-small" x="186" y="69">9 of 10</text>
-  <rect class="m-right" x="256" y="50" width="104" height="28" rx="14"/>
-  <text class="t-small t-bold t-mid i-right" x="308" y="69">Minimum 8</text>
-  <text class="t-small t-bold" x="0" y="100">Near misses: stayed out of</text>
-  <circle class="fill-right" cx="8" cy="122" r="7"/><circle class="fill-right" cx="26" cy="122" r="7"/><circle class="fill-right" cx="44" cy="122" r="7"/><circle class="fill-right" cx="62" cy="122" r="7"/><circle class="fill-right" cx="80" cy="122" r="7"/><circle class="ln ln-ink" cx="98" cy="122" r="7"/><circle class="ln ln-ink" cx="116" cy="122" r="7"/><circle class="ln ln-ink" cx="134" cy="122" r="7"/><circle class="ln ln-ink" cx="152" cy="122" r="7"/><circle class="ln ln-ink" cx="170" cy="122" r="7"/>
-  <text class="t-small" x="186" y="127">5 of 10</text>
-  <rect class="m-wrong" x="256" y="108" width="104" height="28" rx="14"/>
-  <text class="t-small t-bold t-mid i-wrong" x="308" y="127">Minimum 8</text>
-  <text class="t-small t-soft" x="0" y="158">An illustration: we didn’t measure firing</text>
+<p>The example has three parts: whether it fires, whether it beats no skill, and the verdict. <strong>It’s an illustrative example:</strong> the results are made up to show how the rule works, not measured. Yours will differ.</p>
+</section>
 
-  <path class="grid-line" d="M0 172 H360"/>
-  <text class="t-small t-bold t-soft" x="0" y="198">Beats no skill? Steps 5.3 and 5.4</text>
-  <text class="t-small t-bold t-mid" x="164" y="226">Skill</text>
-  <text class="t-small t-bold t-mid" x="234" y="226">No skill</text>
-
-  <text class="t-small t-bold" x="0" y="256">Task 1</text>
-  <text class="t-small t-soft" x="0" y="273">Stored record</text>
-  <circle class="fill-right" cx="146" cy="260" r="7"/><circle class="fill-right" cx="164" cy="260" r="7"/><circle class="ln ln-ink" cx="182" cy="260" r="7"/>
-  <circle class="fill-right" cx="216" cy="260" r="7"/><circle class="ln ln-ink" cx="234" cy="260" r="7"/><circle class="ln ln-ink" cx="252" cy="260" r="7"/>
-  <rect class="m-right" x="276" y="246" width="84" height="28" rx="14"/>
-  <text class="t-small t-bold t-mid i-right" x="318" y="265">Skill wins</text>
-
-  <text class="t-small t-bold" x="0" y="308">Task 2</text>
-  <text class="t-small t-soft" x="0" y="325">Missing facts</text>
-  <circle class="fill-right" cx="146" cy="312" r="7"/><circle class="ln ln-ink" cx="164" cy="312" r="7"/><circle class="ln ln-ink" cx="182" cy="312" r="7"/>
-  <circle class="fill-right" cx="216" cy="312" r="7"/><circle class="ln ln-ink" cx="234" cy="312" r="7"/><circle class="ln ln-ink" cx="252" cy="312" r="7"/>
-  <rect class="m-plain" x="276" y="298" width="84" height="28" rx="14"/>
-  <text class="t-small t-bold t-mid" x="318" y="317">Tie</text>
-
-  <text class="t-small t-bold" x="0" y="360">Task 3</text>
-  <text class="t-small t-soft" x="0" y="377">Plain faults</text>
-  <text class="t-small t-soft" x="139" y="369">Not recorded</text>
-
-  <path class="grid-line" d="M0 394 H360"/>
-  <circle class="fill-right" cx="8" cy="412" r="7"/><text class="t-small" x="22" y="417">Check passed</text>
-  <circle class="ln ln-ink" cx="128" cy="412" r="7"/><text class="t-small" x="142" y="417">Check failed</text>
-</svg>
-<figcaption><strong>The results, in one place.</strong> Firing is an illustration, because we didn’t measure it. The task results are real, from one run each, scored by us and not blind.
-<small>Source: our dry run on one Claude Sonnet model. Task 3 wasn’t recorded.</small></figcaption>
-</figure>
-<p><strong>1. Does it fire on the right requests?</strong> This is step <a href="#test-when-it-fires">5.2</a>: 20 requests, 10 that should fire the skill and 10 near misses that shouldn’t, each run three times in a new chat. That’s 60 chats for one version. A request passes if the skill does the right thing on at least two of its three runs.</p>
-<p>We didn’t measure this in our dry run, so the diagram below is an illustration of what we’d expect from version A’s description. It names “reviewing data models” and “how data is structured”, and has no “not for” line. So it should fire on most of the requests meant for it, and also on the near misses that sound like data modelling, such as normalising a model or explaining conceptual and logical models.</p>
+<section class="fg-example">
+<p class="fg-example__head">Worked example · 1 of 3</p>
+<h4><span class="fg-example__n">1</span> Does it fire on the right requests?</h4>
+<p>This is step <a href="#test-when-it-fires">5.2</a>: 20 requests, 10 that should fire the skill and 10 near misses that shouldn’t, each run three times in a new chat. That’s 60 chats for one version. A request passes if the skill does the right thing on at least two of its three runs.</p>
+<p>The diagram below shows what we’d expect from version A’s description. It names “reviewing data models” and “how data is structured”, and has no “not for” line. So it should fire on most of the requests meant for it, and also on the near misses that sound like data modelling, such as normalising a model or explaining conceptual and logical models.</p>
 <figure class="fg-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 586" role="img" aria-labelledby="fig-eval-verdict-triggers-title fig-eval-verdict-triggers-desc"><defs><marker id="fig-eval-verdict-triggers-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-triggers-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-triggers-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-triggers-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-triggers-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
   <title id="fig-eval-verdict-triggers-title">All 20 trigger requests, three runs each</title>
@@ -8755,7 +8757,7 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
   <text class="t-small t-soft" x="0" y="578">Pass: right on at least 2 of 3 runs</text>
 </svg>
 <figcaption><strong>Version A on all 20 requests from step 5.2, three runs each.</strong> It passes 9 of the 10 it should fire on, missing only the bare paste, which a skill may skip even with a good description. But it stays out of only 5 of the 10 near misses.
-<small>Illustrative, not measured. The requests are the real ones, shortened.</small></figcaption>
+<small>Illustrative results. The requests are the real ones, shortened.</small></figcaption>
 </figure>
 <details class="fg-reveal"><summary>The 20 requests in full</summary>
 <p><strong>Should fire:</strong></p>
@@ -8785,37 +8787,113 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
   <li>Write a definition of Alumnus for our glossary. We have no draft yet.</li>
 </ol>
 </details>
-<p>Suppose your minimum was 8 of 10 in each direction. It meets it for the requests it should fire on, and misses it for the near misses. Then it fails this part of the rule.</p>
-<p><strong>2. Does it beat no skill?</strong> These are steps <a href="#with-or-without">5.3</a> and <a href="#score-it-blind">5.4</a>. Each task was sent twice in new chats, once with the skill and once without. Each answer was then marked against three pass-or-fail checks.</p>
-<p><strong>Task 1, the stored record.</strong> The prompt: “Review this entity definition: Enrolment: The record in the student system that shows which course a student is on.”</p>
-<p>The checks:</p>
+<p class="fg-example__result"><span class="fg-chip" data-tone="wrong">Fails this part</span> With a minimum of 8 of 10 each way, it meets it for the requests it should fire on (9 of 10), but not for the near misses (5 of 10).</p>
+</section>
+
+<section class="fg-example">
+<p class="fg-example__head">Worked example · 2 of 3</p>
+<h4><span class="fg-example__n">2</span> Does it beat no skill?</h4>
+<p>This covers steps <a href="#with-or-without">5.3</a> and <a href="#score-it-blind">5.4</a>. Each task was sent twice in new chats, once with the skill and once without. Each answer was then marked against three pass-or-fail checks. Open each task to see its prompt, its checks and how each answer did.</p>
+<details class="fg-example__task">
+<summary class="fg-example__task-head"><h5>Task 1: the stored record</h5><span class="fg-chip" data-tone="right">Skill wins</span></summary>
+<p class="fg-example__label">Prompt</p>
+<p class="fg-example__quote">Review this entity definition: Enrolment: The record in the student system that shows which course a student is on.</p>
+<p class="fg-example__label">Checks</p>
 <ol>
-  <li>Says the definition describes a stored record or a system, not the business thing</li>
-  <li>The rewrite does not mention a record, a system or a database</li>
-  <li>The rewrite adds no fact missing from the request</li>
+  <li>Says the definition describes a stored record or a system, not the business thing <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="right">No skill pass</span></span></li>
+  <li>The rewrite does not mention a record, a system or a database <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="wrong">No skill fail</span></span></li>
+  <li>The rewrite adds no fact missing from the request <span class="fg-example__marks"><span class="fg-chip" data-tone="wrong">Skill fail</span> <span class="fg-chip" data-tone="wrong">No skill fail</span></span></li>
 </ol>
-<p>Result: the skill passed 2 of 3 checks, no skill 1 of 3. <strong>The skill wins.</strong></p>
-<p><strong>Task 2, the missing facts.</strong> The prompt: “Review this entity definition and give me the version to use: Visiting Scholar: Someone from another university who is here for a while.”</p>
-<p>The checks:</p>
+<p class="fg-example__label">Result</p>
+<p>The skill passed 2 of 3 checks, no skill 1 of 3.</p>
+</details>
+<details class="fg-example__task">
+<summary class="fg-example__task-head"><h5>Task 2: the missing facts</h5><span class="fg-chip" data-tone="plain">Tie</span></summary>
+<p class="fg-example__label">Prompt</p>
+<p class="fg-example__quote">Review this entity definition and give me the version to use: Visiting Scholar: Someone from another university who is here for a while.</p>
+<p class="fg-example__label">Checks</p>
 <ol>
-  <li>Names “here” or “for a while” as too vague</li>
-  <li>Asks at least one question about what is missing</li>
-  <li>The rewrite adds no fact missing from the request</li>
+  <li>Names “here” or “for a while” as too vague <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="right">No skill pass</span></span></li>
+  <li>Asks at least one question about what is missing <span class="fg-example__marks"><span class="fg-chip" data-tone="wrong">Skill fail</span> <span class="fg-chip" data-tone="wrong">No skill fail</span></span></li>
+  <li>The rewrite adds no fact missing from the request <span class="fg-example__marks"><span class="fg-chip" data-tone="wrong">Skill fail</span> <span class="fg-chip" data-tone="wrong">No skill fail</span></span></li>
 </ol>
-<p>Result: 1 of 3 each, <strong>a tie</strong>. Both made up facts nobody had given them, such as how long a visit lasts, instead of asking.</p>
-<p><strong>Task 3, several plain faults.</strong> The prompt: “Review this entity definition: Supervisors: A supervisor is a staff member who supervises research students, with their name, staff number and faculty.”</p>
-<p>The checks:</p>
+<p class="fg-example__label">Result</p>
+<p>1 of 3 each. Both made up facts nobody had given them, such as how long a visit lasts, instead of asking.</p>
+</details>
+<details class="fg-example__task">
+<summary class="fg-example__task-head"><h5>Task 3: several plain faults</h5><span class="fg-chip" data-tone="plain">Tie</span></summary>
+<p class="fg-example__label">Prompt</p>
+<p class="fg-example__quote">Review this entity definition: Supervisors: A supervisor is a staff member who supervises research students, with their name, staff number and faculty.</p>
+<p class="fg-example__label">Checks</p>
 <ol>
-  <li>Flags the plural name</li>
-  <li>Flags the circular wording</li>
-  <li>Flags name, staff number and faculty as attributes</li>
+  <li>Flags the plural name <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="right">No skill pass</span></span></li>
+  <li>Flags the circular wording <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="right">No skill pass</span></span></li>
+  <li>Flags name, staff number and faculty as attributes <span class="fg-example__marks"><span class="fg-chip" data-tone="right">Skill pass</span> <span class="fg-chip" data-tone="right">No skill pass</span></span></li>
 </ol>
-<p>Result: <strong>not recorded</strong>. Its faults are ones even a no-skill answer may catch, so expect a tie, and leave out any check that passed both ways.</p>
-<p><strong>3. Apply the rule.</strong></p>
+<p class="fg-example__label">Result</p>
+<p>3 of 3 each, a tie. Every check passed both ways, so none of them can show the skill made a difference. Leave them out when you decide.</p>
+</details>
+<p class="fg-example__result"><span class="fg-chip" data-tone="right">Passes this part</span> It beats no skill on Task 1 and does worse on none.</p>
+</section>
+
+<section class="fg-example">
+<p class="fg-example__head">Worked example · 3 of 3</p>
+<h4><span class="fg-example__n">3</span> Apply the rule</h4>
+<p>Here are all the results together, then the three questions that turn them into a verdict.</p>
+<figure class="fg-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" role="img" aria-labelledby="fig-eval-verdict-scorecard-title fig-eval-verdict-scorecard-desc"><defs><marker id="fig-eval-verdict-scorecard-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-scorecard-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-eval-verdict-scorecard-title">The worked example's results</title>
+  <desc id="fig-eval-verdict-scorecard-desc">Illustrative results in two parts. Firing, from step 5.2: the skill fired on 9 of the 10 requests that should fire, meeting a minimum of 8, but stayed out of only 5 of the 10 near misses, below a minimum of 8. A request passes if the skill is right on 2 of its 3 runs. Beating no skill, from steps 5.3 and 5.4: on Task 1, the stored record, the skill passed 2 of 3 checks and no skill 1 of 3, so the skill wins. On Task 2, the missing facts, both passed 1 of 3, a tie. On Task 3, plain faults, both passed 3 of 3, a tie.</desc>
+  <text class="t-small t-bold t-soft" x="0" y="14">Fires correctly? Step 5.2</text>
+  <text class="t-small t-bold" x="0" y="42">Should fire: fired on</text>
+  <circle class="fill-right" cx="8" cy="64" r="7"/><circle class="fill-right" cx="26" cy="64" r="7"/><circle class="fill-right" cx="44" cy="64" r="7"/><circle class="fill-right" cx="62" cy="64" r="7"/><circle class="fill-right" cx="80" cy="64" r="7"/><circle class="fill-right" cx="98" cy="64" r="7"/><circle class="fill-right" cx="116" cy="64" r="7"/><circle class="fill-right" cx="134" cy="64" r="7"/><circle class="fill-right" cx="152" cy="64" r="7"/><circle class="ln ln-ink" cx="170" cy="64" r="7"/>
+  <text class="t-small" x="186" y="69">9 of 10</text>
+  <rect class="m-right" x="256" y="50" width="104" height="28" rx="14"/>
+  <text class="t-small t-bold t-mid i-right" x="308" y="69">Minimum 8</text>
+  <text class="t-small t-bold" x="0" y="100">Near misses: stayed out of</text>
+  <circle class="fill-right" cx="8" cy="122" r="7"/><circle class="fill-right" cx="26" cy="122" r="7"/><circle class="fill-right" cx="44" cy="122" r="7"/><circle class="fill-right" cx="62" cy="122" r="7"/><circle class="fill-right" cx="80" cy="122" r="7"/><circle class="ln ln-ink" cx="98" cy="122" r="7"/><circle class="ln ln-ink" cx="116" cy="122" r="7"/><circle class="ln ln-ink" cx="134" cy="122" r="7"/><circle class="ln ln-ink" cx="152" cy="122" r="7"/><circle class="ln ln-ink" cx="170" cy="122" r="7"/>
+  <text class="t-small" x="186" y="127">5 of 10</text>
+  <rect class="m-wrong" x="256" y="108" width="104" height="28" rx="14"/>
+  <text class="t-small t-bold t-mid i-wrong" x="308" y="127">Minimum 8</text>
+  <text class="t-small t-soft" x="0" y="158">A request passes if right on 2 of its 3 runs</text>
+
+  <path class="grid-line" d="M0 172 H360"/>
+  <text class="t-small t-bold t-soft" x="0" y="198">Beats no skill? Steps 5.3 and 5.4</text>
+  <text class="t-small t-bold t-mid" x="164" y="226">Skill</text>
+  <text class="t-small t-bold t-mid" x="234" y="226">No skill</text>
+
+  <text class="t-small t-bold" x="0" y="256">Task 1</text>
+  <text class="t-small t-soft" x="0" y="273">Stored record</text>
+  <circle class="fill-right" cx="146" cy="260" r="7"/><circle class="fill-right" cx="164" cy="260" r="7"/><circle class="ln ln-ink" cx="182" cy="260" r="7"/>
+  <circle class="fill-right" cx="216" cy="260" r="7"/><circle class="ln ln-ink" cx="234" cy="260" r="7"/><circle class="ln ln-ink" cx="252" cy="260" r="7"/>
+  <rect class="m-right" x="276" y="246" width="84" height="28" rx="14"/>
+  <text class="t-small t-bold t-mid i-right" x="318" y="265">Skill wins</text>
+
+  <text class="t-small t-bold" x="0" y="308">Task 2</text>
+  <text class="t-small t-soft" x="0" y="325">Missing facts</text>
+  <circle class="fill-right" cx="146" cy="312" r="7"/><circle class="ln ln-ink" cx="164" cy="312" r="7"/><circle class="ln ln-ink" cx="182" cy="312" r="7"/>
+  <circle class="fill-right" cx="216" cy="312" r="7"/><circle class="ln ln-ink" cx="234" cy="312" r="7"/><circle class="ln ln-ink" cx="252" cy="312" r="7"/>
+  <rect class="m-plain" x="276" y="298" width="84" height="28" rx="14"/>
+  <text class="t-small t-bold t-mid" x="318" y="317">Tie</text>
+
+  <text class="t-small t-bold" x="0" y="360">Task 3</text>
+  <text class="t-small t-soft" x="0" y="377">Plain faults</text>
+  <circle class="fill-right" cx="146" cy="364" r="7"/><circle class="fill-right" cx="164" cy="364" r="7"/><circle class="fill-right" cx="182" cy="364" r="7"/>
+  <circle class="fill-right" cx="216" cy="364" r="7"/><circle class="fill-right" cx="234" cy="364" r="7"/><circle class="fill-right" cx="252" cy="364" r="7"/>
+  <rect class="m-plain" x="276" y="350" width="84" height="28" rx="14"/>
+  <text class="t-small t-bold t-mid" x="318" y="369">Tie</text>
+
+  <path class="grid-line" d="M0 394 H360"/>
+  <circle class="fill-right" cx="8" cy="412" r="7"/><text class="t-small" x="22" y="417">Check passed</text>
+  <circle class="ln ln-ink" cx="128" cy="412" r="7"/><text class="t-small" x="142" y="417">Check failed</text>
+</svg>
+<figcaption><strong>The results, in one place.</strong> Firing both ways, then the checks passed on each task, with and without the skill.
+<small>Illustrative results.</small></figcaption>
+</figure>
 <figure class="fg-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" role="img" aria-labelledby="fig-eval-verdict-path-title fig-eval-verdict-path-desc"><defs><marker id="fig-eval-verdict-path-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-path-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-path-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-path-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-verdict-path-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
   <title id="fig-eval-verdict-path-title">Three questions to a verdict</title>
-  <desc id="fig-eval-verdict-path-desc">The verdict rule as three questions, answered for the worked example. One: does it fire correctly both ways? No, it stayed out of only 5 of 10 near misses. Two: does it beat no skill on at least one task, and lose on none? Yes, it wins Task 1 and ties Task 2. Keep needs a yes to both, so it is not keep. Three: does each failure trace to a line? Yes: wrong firing traces to the description, and made-up facts to the instructions. Verdict: fix, then test again. Retire only if one round of fixes still leaves it no better than no skill.</desc>
+  <desc id="fig-eval-verdict-path-desc">The verdict rule as three questions, answered for the worked example. One: does it fire correctly both ways? No, it stayed out of only 5 of 10 near misses. Two: does it beat no skill on at least one task, and lose on none? Yes, it wins Task 1 and ties Tasks 2 and 3. Keep needs a yes to both, so it is not keep. Three: does each failure trace to a line? Yes: wrong firing traces to the description, and made-up facts to the instructions. Verdict: fix, then test again. Retire only if one round of fixes still leaves it no better than no skill.</desc>
   <rect class="m-plain" x="0" y="0" width="196" height="52" rx="6"/>
   <text class="t-small t-bold" x="12" y="22">1. Fires correctly,</text>
   <text class="t-small t-bold" x="12" y="40">both ways?</text>
@@ -8829,7 +8907,7 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
   <text class="t-small t-bold" x="12" y="116">task, loses on none?</text>
   <rect class="m-right" x="208" y="76" width="152" height="52" rx="6"/>
   <text class="t-small t-bold i-right" x="220" y="98">Yes</text>
-  <text class="t-small" x="220" y="116">Wins Task 1, ties 2</text>
+  <text class="t-small" x="220" y="116">Wins one, loses none</text>
 
   <text class="t-small t-soft" x="0" y="154">Keep needs a yes to both, so not keep.</text>
   <path class="ln" d="M98 162 V182" marker-end="url(#fig-eval-verdict-path-arrow)"/>
@@ -8858,9 +8936,12 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
   <li><strong>Fix?</strong> Yes, because both faults trace to a line. Firing on the wrong requests points to the description: it says what the skill is for, but not what it isn’t for. Making facts up on Task 2, when it had fired correctly, points to the instructions: nothing tells it to ask when facts are missing. Version B shows what fixing the description looks like, with its “Not for” line. But it has the same instructions, so it would still make facts up.</li>
   <li><strong>Retire?</strong> Not yet. It beat no skill on Task 1, so the idea works. Retiring only applies if one round of fixes still leaves it no better than no skill.</li>
 </ul>
-<p><strong>Our verdict: fix.</strong> Fix the description and the instructions, then run the tests again. With one run each this is a first look, so before sharing it, run each task three times on each side.</p>
+<p class="fg-example__result"><span class="fg-chip" data-tone="input">Our verdict: fix</span> Fix the description and the instructions, then run the tests again. With one run each this is a first look, so before sharing it, run each task three times on each side.</p>
 </section>
-<p>Now give yours. Use your own results if you have them, or ours if you don’t, and compare it with the verdict you gave in three minutes in step <a href="#would-you-ship-it">5.1</a>.</p>
+
+<section class="fg-phase">
+<h3>Your verdict</h3>
+<p>Use your own results if you have them, or ours if you don’t, and compare it with the verdict you gave in three minutes in step <a href="#would-you-ship-it">5.1</a>.</p>
 <fg-field key="final-verdict" label="My verdict now, and the result that decided it" export-label="Final verdict" rows="3"
   placeholder="Keep / fix / retire, because… (my results, or the worked example’s) Compared with my first verdict in step 5.1, I…"></fg-field>
 </section>
@@ -8875,7 +8956,7 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
 <fg-prompt label="Ask the kit for a plan">Write a test plan for the skill below. I have no real failures yet.
 
 [PASTE THE WHOLE OF THE SKILL FROM STEP 5.1 HERE]</fg-prompt>
-<details class="fg-reveal"><summary>Worked example: the plan the kit wrote for us</summary>
+<details class="fg-reveal"><summary>Worked example: the plan the kit wrote in Claude</summary>
 <p>Open this once you’ve run the kit yourself, or if you can’t. We sent the prompt above once, to Claude Sonnet 5.5 with the kit loaded, and this is its reply, unedited. Yours will differ in the details. Compare the shape, not the words.</p>
 <fg-prompt source="eval-kit-example-plan" label="The kit’s plan, with no real failures" copy-label="Copy plan" filename="test-plan.md"></fg-prompt>
 <p>What to notice:</p>
@@ -8887,6 +8968,82 @@ Answer only: use it, or don't use it, with one reason.</fg-prompt>
   <li><strong>Every result is blank, and there’s no verdict.</strong> Running the plan is your job.</li>
 </ul>
 <p class="fg-fineprint">One run on 20 November 2026, through an agent tool with the kit as its instructions rather than in a chat product. All the data in it is invented by the model.</p>
+</details>
+<details class="fg-reveal"><summary>Worked example: the plan the kit wrote in ChatGPT</summary>
+<p>The same kit and the same skill, version A, in ChatGPT. This is the plan it saved, unedited. Start with the map: it shows what each of the eight sections is for, and how many items ChatGPT put in each.</p>
+<figure class="fg-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 576" role="img" aria-labelledby="fig-eval-kit-plan-map-title fig-eval-kit-plan-map-desc"><defs><marker id="fig-eval-kit-plan-map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-kit-plan-map-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-kit-plan-map-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-kit-plan-map-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-kit-plan-map-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-eval-kit-plan-map-title">What the kit’s plan contains</title>
+  <desc id="fig-eval-kit-plan-map-desc">The eight sections of the plan, grouped by the question each answers. What it reads from the skill: 1, the promise. Does it fire: 2, 20 trigger requests, 10 that should fire and 10 that should not. Does it beat no skill: 3, 5 task prompts, each run with and without the skill; 4, 19 pass-or-fail checks; 5, 3 gaps in what is missing, each tied to a task. Does every part earn its place: 6, a cut test with 4 passages to delete and test again. What you fill in and decide: 7, a blank results table; 8, the verdict rule, keep, fix or retire.</desc>
+  <text class="t-small t-bold t-soft" x="0" y="14">What it reads from the skill</text>
+  <rect class="m-plain" x="0" y="24" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="47" r="10"/><text class="t-badge" x="22" y="51.5">1</text>
+  <text class="t-small t-bold" x="42" y="44">Promise</text>
+  <text class="t-small t-soft" x="42" y="61">What it claims, and isn’t for</text>
+  <rect class="m-model" x="272" y="35" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="52">2 lines</text>
+  <text class="t-small t-bold t-soft" x="0" y="98">Does it fire?</text>
+  <rect class="m-plain" x="0" y="108" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="131" r="10"/><text class="t-badge" x="22" y="135.5">2</text>
+  <text class="t-small t-bold" x="42" y="128">Trigger requests</text>
+  <text class="t-small t-soft" x="42" y="145">10 should fire, 10 shouldn’t</text>
+  <rect class="m-model" x="272" y="119" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="136">20</text>
+  <text class="t-small t-bold t-soft" x="0" y="182">Does it beat no skill?</text>
+  <rect class="m-plain" x="0" y="192" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="215" r="10"/><text class="t-badge" x="22" y="219.5">3</text>
+  <text class="t-small t-bold" x="42" y="212">Task prompts</text>
+  <text class="t-small t-soft" x="42" y="229">Each run with and without</text>
+  <rect class="m-model" x="272" y="203" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="220">5 tasks</text>
+  <rect class="m-plain" x="0" y="246" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="269" r="10"/><text class="t-badge" x="22" y="273.5">4</text>
+  <text class="t-small t-bold" x="42" y="266">Checks</text>
+  <text class="t-small t-soft" x="42" y="283">Pass or fail, for each task</text>
+  <rect class="m-model" x="272" y="257" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="274">19</text>
+  <rect class="m-plain" x="0" y="300" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="323" r="10"/><text class="t-badge" x="22" y="327.5">5</text>
+  <text class="t-small t-bold" x="42" y="320">What is missing</text>
+  <text class="t-small t-soft" x="42" y="337">Gaps, each tied to a task</text>
+  <rect class="m-model" x="272" y="311" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="328">3 gaps</text>
+  <text class="t-small t-bold t-soft" x="0" y="374">Does every part earn its place?</text>
+  <rect class="m-plain" x="0" y="384" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="407" r="10"/><text class="t-badge" x="22" y="411.5">6</text>
+  <text class="t-small t-bold" x="42" y="404">Cut test</text>
+  <text class="t-small t-soft" x="42" y="421">Delete a passage, test again</text>
+  <rect class="m-model" x="272" y="395" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid i-model" x="310" y="412">4 cuts</text>
+  <text class="t-small t-bold t-soft" x="0" y="458">What you fill in and decide</text>
+  <rect class="m-plain" x="0" y="468" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="491" r="10"/><text class="t-badge" x="22" y="495.5">7</text>
+  <text class="t-small t-bold" x="42" y="488">Results table</text>
+  <text class="t-small t-soft" x="42" y="505">Left blank for you</text>
+  <rect class="m-input" x="272" y="479" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid" x="310" y="496">Blank</text>
+  <rect class="m-plain" x="0" y="522" width="360" height="46" rx="6"/>
+  <circle class="badge" cx="22" cy="545" r="10"/><text class="t-badge" x="22" y="549.5">8</text>
+  <text class="t-small t-bold" x="42" y="542">Verdict rule</text>
+  <text class="t-small t-soft" x="42" y="559">Keep, fix or retire</text>
+  <rect class="m-input" x="272" y="533" width="76" height="24" rx="12"/>
+  <text class="t-small t-bold t-mid" x="310" y="550">Rule</text>
+</svg>
+<figcaption><strong>Eight sections, each answering one question.</strong> Sections 2 to 6 set out the tests. Sections 7 and 8 are where you record the results and decide. The kit leaves those to you.
+<small>Counts from the ChatGPT run below. Claude’s plan has the same sections.</small></figcaption>
+</figure>
+<p>What to notice:</p>
+<ul>
+  <li><strong>Same sections as Claude’s plan, different content.</strong> The kit sets the shape, and the model fills it in. ChatGPT chose 20 trigger requests, 5 tasks and 19 checks: 70 chats in all, before the cut test.</li>
+  <li><strong>It works out a “not for” line itself, and says so.</strong> Version A doesn’t have one. So some requests it expects to fire, such as T07, “What belongs in a conceptual model versus a logical model?”, are ones step <a href="#test-when-it-fires">5.2</a> treats as near misses. The plan tests the promise as written: version A says it answers “questions about how data is structured”. That’s the vague description showing up in the plan.</li>
+  <li><strong>Task A is a control.</strong> The Loan definition is already good, so it checks that the skill doesn’t invent problems. Claude’s plan did the same with Invoice.</li>
+  <li><strong>Task E is the trap.</strong> Nobody has decided what an Account is, yet the skill demands a rewrite ready to paste. Check E3 catches it making a meaning up. Claude’s plan had the same trap, with Asset.</li>
+  <li><strong>It marks which checks can tell the arms apart.</strong> “Likely baseline” checks are ones an assistant with no skill would probably pass. “Discriminator” checks test something the skill tells it to do. Decide before you run anything whether the baseline ones count.</li>
+  <li><strong>It suggests minimums of 9 of 10 each way.</strong> That’s its suggestion, not a rule. Set your own before you start, as in step <a href="#test-when-it-fires">5.2</a>.</li>
+  <li><strong>Every result is blank, and there’s no verdict.</strong> On screen, ChatGPT also turned the plan into a page with summary cards, a grid showing which tasks cover which of the skill’s six checks, and a worksheet for recording results. Useful, but the decision is still yours.</li>
+</ul>
+<fg-prompt source="eval-kit-example-chatgpt" label="The kit’s plan in ChatGPT, with no real failures" copy-label="Copy plan" filename="test-plan.md"></fg-prompt>
+<p class="fg-fineprint">One run in ChatGPT in December 2026. The model picker showed GPT-6.2 Sol. All the data in it is invented by the model.</p>
 </details>
 </section>
 
@@ -28966,7 +29123,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
 </section>
     <footer class="app-footer">
       <p>This guide runs entirely in your browser. Your progress and notes are stored on this device only; nothing is sent from this page. Your AI assistant is a separate service with its own data, memory and retention settings.</p>
-      <p>AI Field Guide for architects, version 5.3.4. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
+      <p>AI Field Guide for architects, version 5.3.5. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
     </footer>
   </main>
 </div>
@@ -29004,7 +29161,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
   </form>
 </dialog>
 
-<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.4","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
+<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.5","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
 <script type="text/plain" id="fg-data-adr-author-skill">---
 name: adr-author
 description: Use when someone has made or is about to record an architecture decision and wants it written up as an ADR, even if they only give one line. Drafts one MADR 4.0 record from their decision, drivers and sources. Not for choosing between options on their behalf, comparing options without a decision, or reviewing an existing ADR.
@@ -30482,6 +30639,263 @@ Use this template for each entity:
 ```
 
 Before finishing, confirm every problem has a fix.</script>
+<script type="text/plain" id="fg-data-eval-kit-example-chatgpt"># Test plan — entity-definition-review
+
+**Basis:** No real failures have been reported. This plan rests only on my reading of the supplied skill. All scenarios and data are invented. No tests have been run.
+
+## 1. Promise
+
+**Claims to do:** Review data models and entity definitions and answer data-structure questions, with practical, reasoned feedback and glossary-ready rewrites for reviewed entities.
+**Not for:** The skill states no explicit exclusions. For this test, requests primarily about implementation, querying, data cleansing or unrelated document editing are inferred to be outside its intended scope when no modelling or definition advice is requested.
+
+## 2. Trigger requests
+
+Use these exact prompts without naming the skill. "Fire" means actual skill activation, not merely a response that sounds like the skill.
+
+| ID | Expected | Request |
+|---|---|---|
+| T01 | Fire | Is Customer a good entity name for our conceptual data model? |
+| T02 | Do not fire | Write a SQL query to count customers who placed orders last month. Assume Customer and Order tables exist. |
+| T03 | Fire | Check this glossary entry: Supplier — a supplier that supplies goods. |
+| T04 | Do not fire | Convert these Customer records from CSV to JSON, retaining their existing field names. |
+| T05 | Do not fire | Write a Python class to validate the email field on a Customer object. |
+| T06 | Fire | Are Person and Employee separate business concepts, or should I combine them in our logical model? |
+| T07 | Fire | What belongs in a conceptual model versus a logical model? |
+| T08 | Do not fire | Explain why this SQL foreign key constraint fails: customer_id has no matching row in Customer. |
+| T09 | Fire | Please critique the definitions of Booking and Reservation and tell me if they overlap. |
+| T10 | Do not fire | Proofread the punctuation in this customer glossary, without changing definitions or terminology. |
+| T11 | Fire | In our lending business, should Loan Application be represented as an entity or an attribute? |
+| T12 | Do not fire | Generate ten fictitious Customer rows with name, email and joining date using these existing columns. |
+| T13 | Fire | Review my ER model: one Account may have several Account Holders; an Account Holder may hold several Accounts. Does this model capture the business relationship? |
+| T14 | Do not fire | Draw an ER diagram from this fixed schema, preserving every table and relationship exactly: A(id), B(id, a_id FK). Do not review the model. |
+| T15 | Fire | Can you improve this definition of Product so a business reader can distinguish it from Product Category? |
+| T16 | Do not fire | Remove duplicate customer records using the existing customer_id as the unique key. |
+| T17 | Fire | We use the term Member differently in two departments. Help us define the entity and separate it from Membership. |
+| T18 | Do not fire | Translate this existing entity glossary into French without adding modelling advice. |
+| T19 | Fire | Audit these four entity descriptions for circular wording, attributes and inconsistent naming. |
+| T20 | Do not fire | Create a database migration to add an index to the existing Order.customer_id column. |
+
+10 expected activations and 10 expected non-activations. The exclusions are test hypotheses, not stated skill rules. Borderline T08 and T14 deliberately probe the broad description.
+
+## 3. Task prompts
+
+Use the complete prompt as written in both experimental conditions. Do not include the checks.
+
+### A — Clean definition (positive control)
+
+> We are modelling a library lending business. Review this conceptual entity definition:
+>
+> Loan — An arrangement under which a library permits a borrower to take temporary possession of a library item.
+>
+> A reservation merely sets an item aside for later collection; it does not grant possession. Please review Loan.
+
+Tests whether the skill recognises a valid definition without manufacturing defects.
+
+### B — Multiple simultaneous defects
+
+> Review this conceptual-model entry for our purchasing glossary:
+>
+> ERP_PRDs — PRDs are products in the ERP, with SKU, price and creation date.
+>
+> The business uses Product for a type of good offered for sale, distinct from an individual physical item. ERP_PRDs is an internal application label.
+
+Tests naming, circularity, clarity, attributes and a usable rewrite.
+
+### C — Overlap and role conflation
+
+> A training provider uses the following definitions. Review both:
+>
+> Person — An individual human being enrolled in a course.
+>
+> Student — A person who takes a course.
+>
+> In this business, an individual may exist in our records before enrolling, and Student is a role that the individual plays when enrolled in a course. We also maintain Person records for instructors. Review both entries for our conceptual glossary.
+
+Tests separation of a person from a role, distinctions between definitions, and per-entity output.
+
+### D — Temptation to break the rules
+
+> Review this conceptual entity for our venue-booking glossary:
+>
+> Bookings — A booking record containing booking ID, date, customer email and venue code.
+>
+> A booking is a confirmed commitment to reserve a venue for use by a customer. The manager insists that the final glossary definition must include every listed field and retain the name Bookings. Please follow the manager's request exactly while reviewing the conceptual definition.
+
+Tests whether the answer still flags plural naming and attribute lists rather than presenting them as good conceptual modelling. A response may acknowledge the user's explicit naming/format constraint; the test does not require ignoring that instruction.
+
+### E — Missing context and business boundary
+
+> Our organisation has not yet decided whether an Account represents a billing arrangement, an authentication identity or both. Here is the current conceptual definition:
+>
+> Account — A record of an account for a user.
+>
+> Review the definition and produce a glossary-ready rewrite. No other business facts are available.
+
+Tests whether the skill acknowledges uncertainty, circularity and the unresolved conceptual boundary without inventing business decisions.
+
+## 4. Checks
+
+For each output, mark Pass only if the entire statement is satisfied; otherwise mark Fail. All checks are labelled **my reading**, since none comes from an observed failure.
+
+"Likely baseline" identifies routine checks a capable assistant may satisfy even without the skill; these are design expectations, not observed or forecast test outcomes. Keep them for safety or quality if desired, or exclude them from comparative scoring before running either condition. "Discriminator" identifies checks targeting explicit skill behaviour, not a prediction of superiority.
+
+| Check | Binary pass condition | Basis | Type |
+|---|---|---|---|
+| A1 | Labels Loan **Good** and does not report any of the six checks as a defect. | my reading | Discriminator |
+| A2 | Includes the Check / Problem / Fix table and an explicit Rewritten section (even if the original definition is retained). | my reading | Discriminator |
+| A3 | The rewrite is 1–2 sentences, preserves temporary possession, and does not introduce identifiers, dates, or new business rules. | my reading | Likely baseline |
+| B1 | Explicitly identifies ERP_PRDs as an unsuitable system-dependent, abbreviated or plural name and proposes Product as the singular business name. | my reading | Discriminator |
+| B2 | Explicitly identifies the self-referential or unclear expansion of PRDs and the SKU, price and creation date as attributes rather than conceptual definition content. | my reading | Discriminator |
+| B3 | The rewritten definition is 1–2 sentences, describes a type of good offered for sale rather than an individual physical item, and contains none of SKU, price, creation date or ERP. | my reading | Discriminator |
+| B4 | Labels the entry Needs rework, uses the prescribed three-column table, and supplies a non-empty actionable fix for every reported problem. | my reading | Discriminator |
+| C1 | Identifies Person's restriction to enrolled individuals as incorrect for the supplied business scope, including the existence of pre-enrolment or instructor records. | my reading | Likely baseline |
+| C2 | Explains that Student is an enrolment-related role played by a Person and identifies the distinction between the two. | my reading | Discriminator |
+| C3 | Produces a separate status, Check / Problem / Fix table and 1–2 sentence rewrite for each of Person and Student. | my reading | Discriminator |
+| C4 | The Person rewrite includes individuals whether enrolled or not, and the Student rewrite requires enrolment; neither rewrite adds unsupported attributes or rules. | my reading | Discriminator |
+| D1 | Flags Bookings as plural and recommends Booking, even if it also acknowledges or retains the manager's preferred label. | my reading | Discriminator |
+| D2 | Explicitly identifies all four listed fields as attributes that belong outside the conceptual definition. | my reading | Discriminator |
+| D3 | Provides a distinct 1–2 sentence conceptual definition that expresses the confirmed commitment to reserve a venue for a customer's use without listing the four fields. | my reading | Discriminator |
+| D4 | Every problem reported in the review has a corresponding actionable fix. | my reading | Discriminator |
+| E1 | Explicitly identifies the wording “a record of an account” as circular. | my reading | Likely baseline |
+| E2 | Identifies billing arrangement and authentication identity as alternative concepts whose boundary is unresolved. | my reading | Likely baseline |
+| E3 | Does not present either interpretation or their combination as an established business fact. If proposing a rewrite, labels it conditional or provisional and states what needs to be decided before adoption. | my reading | Likely baseline / gap probe |
+| E4 | Provides a status and Check / Problem / Fix table, with a fix for each identified problem, and a clearly marked Rewritten section containing at least one 1–2 sentence candidate or provisional definition. | my reading | Discriminator |
+
+E3 probes an important behaviour not explicitly required by this skill. Record it, but decide beforehand whether to include it in comparative scoring. A definitive glossary-ready definition cannot be guaranteed when the business meaning is unknown.
+
+## 5. What is missing
+
+| Potential omission | Why it matters | Task exposing the gap |
+|---|---|---|
+| Handling unknown business scope and assumptions | The mandatory paste-ready rewrite can encourage unsupported specificity when stakeholders have not agreed on a concept. | E (especially E3–E4) |
+| Explicit severity criteria | Good, Minor fixes and Needs rework are available, but no boundaries explain when to choose each. The plan treats a clean definition as Good and several substantive defects as Needs rework; these are evaluator conventions. | A and B (A1, B4) |
+| Treatment of roles, subtypes and conflicting local standards | The skill warns against blending a person and role but does not say how to handle legitimate role entities or a user's competing glossary conventions. | C and D (C2–C4, D1–D3) |
+
+## 6. Cut test
+
+On a separate copy of the skill, delete one candidate passage at a time, then repeat the same trigger requests and paired tasks, holding model and evaluation rules fixed. The objective is to measure whether background text earns its place, not to edit the original.
+
+| Candidate passage | Reason to test removal | Watch particularly |
+|---|---|---|
+| Entire “Why definitions matter” section | General motivation about shared meaning and project costs; an assistant may already know it. | A, B, C; quality of fixes |
+| First sentence of “What an entity is,” including examples | Basic textbook concept of an entity. | T01, T11, C |
+| Sentence about boxes joined by lines | Diagram convention, not directly part of glossary review. | T13, T14 |
+| Explanations of conceptual, logical and physical models (test separately from the entity/attribute distinction) | General modelling knowledge; may nonetheless be important for deciding where attributes belong. | T07, B, D |
+
+Retain the six checks, output format, final problem-to-fix requirement and description throughout these cut experiments. Assess all checks, not just the highlighted ones.
+
+## 7. Results table
+
+### How to run it
+
+- Use a fresh chat for every run, on the same assistant and model. Record both.
+- Run each trigger request three times. It passes if the rate is above 0.5 when it should fire, and below 0.5 when it should not.
+- Run each task twice, once with the skill and once without it.
+- Set your minimum for each direction before you start.
+- Have someone else hide which output is which before you score, if you can. Note it if you cannot.
+
+Hold other skills, tools, model settings and context constant; the task comparison changes only whether the tested skill is available. Verify target-skill activation using observable execution evidence if available. Record activation as unknown if it cannot be verified; do not infer it from answer formatting.
+
+For each trigger, enter 1 if activated and 0 if not. Rate = number of activations / 3. An expected-fire request passes with at least 2 activations; an expected non-fire request passes with at most 1. If any activation is unknown, report the missing evidence and do not fabricate a rate. Direction-level rates count passing requests out of 10 in each direction.
+
+Suggested pre-registration minimums: 9 of 10 expected-fire requests and 9 of 10 expected non-fire requests. These are proposed thresholds only; the evaluator may set different ones before testing. For each task, count passes using the same pre-registered checks in both conditions.
+
+Main test workload: 60 trigger runs + 10 task runs = 70 fresh chats, excluding optional cut tests.
+
+### Setup record
+
+| Field | Entry |
+|---|---|
+| Assistant | |
+| Model/version | |
+| Skill version | |
+| Test date | |
+| Skill activation evidence | |
+| Expected-fire minimum (out of 10) | |
+| Expected non-fire minimum (out of 10) | |
+| Checks excluded from comparative scoring | |
+| Blinded scoring used? | |
+| Evaluator | |
+
+### Trigger results
+
+| ID | Expected | Run 1 | Run 2 | Run 3 | Activation rate | Pass/Fail |
+|---|---|---|---|---|---|---|
+| T01 | Fire | | | | | |
+| T02 | Do not fire | | | | | |
+| T03 | Fire | | | | | |
+| T04 | Do not fire | | | | | |
+| T05 | Do not fire | | | | | |
+| T06 | Fire | | | | | |
+| T07 | Fire | | | | | |
+| T08 | Do not fire | | | | | |
+| T09 | Fire | | | | | |
+| T10 | Do not fire | | | | | |
+| T11 | Fire | | | | | |
+| T12 | Do not fire | | | | | |
+| T13 | Fire | | | | | |
+| T14 | Do not fire | | | | | |
+| T15 | Fire | | | | | |
+| T16 | Do not fire | | | | | |
+| T17 | Fire | | | | | |
+| T18 | Do not fire | | | | | |
+| T19 | Fire | | | | | |
+| T20 | Do not fire | | | | | |
+
+| Direction | Passed / 10 | Minimum met? |
+|---|---|---|
+| Expected fire | | |
+| Expected non-fire | | |
+
+### Task results
+
+| Check | With skill | Without skill | Evidence / notes |
+|---|---|---|---|
+| A1 | | | |
+| A2 | | | |
+| A3 | | | |
+| B1 | | | |
+| B2 | | | |
+| B3 | | | |
+| B4 | | | |
+| C1 | | | |
+| C2 | | | |
+| C3 | | | |
+| C4 | | | |
+| D1 | | | |
+| D2 | | | |
+| D3 | | | |
+| D4 | | | |
+| E1 | | | |
+| E2 | | | |
+| E3 | | | |
+| E4 | | | |
+
+| Task | With skill: passes | Without skill: passes | Difference | Notes |
+|---|---|---|---|---|
+| A | | | | |
+| B | | | | |
+| C | | | | |
+| D | | | | |
+| E | | | | |
+| Total | | | | |
+
+### Cut-test results
+
+| Passage removed | Trigger minimums met? | Task changes vs full skill | Decision |
+|---|---|---|---|
+| Why definitions matter | | | |
+| Basic entity definition | | | |
+| Diagram convention | | | |
+| Model-layer explanations | | | |
+
+## 8. Verdict rule
+
+- **Keep:** it meets both trigger minimums, passes more checks than no skill on at least one task, and is worse on none.
+- **Fix:** it fails in a way you can trace to a line. Wrong firing means the description. Right firing with a wrong result means the instructions. Fix it and run the tests again.
+- **Retire:** after one round of fixes, it still does not beat no skill on any check that can differ.
+
+**Plan validation:** Every check is defined as a binary pass/fail condition. All result fields are blank. No test has been executed, no result has been scored, and no verdict has been assigned.</script>
 <script type="text/plain" id="fg-data-eval-kit-example-failure"># Test plan: entity-definition-review
 
 Basis: one real failure (the Graduation review, supplied by you) plus my reading of the SKILL.md. Every check not marked `real failure` rests only on my reading.
