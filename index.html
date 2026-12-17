@@ -6,7 +6,7 @@
 <title>AI Field Guide for architects</title>
 <meta name="description" content="Practical AI for architects in 22 short sessions, in three tracks: the foundations (prompting, reusable skills, why AI gets it wrong, grounding with RAG), skills in depth, and architecture practice, from keeping your own judgement to MCP, agents and build, buy or generate. Works with any AI assistant.">
 <meta name="author" content="Vinod Ralh">
-<meta name="generator" content="fg build 5.3.38">
+<meta name="generator" content="fg build 5.3.39">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1a2c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -701,7 +701,7 @@ textarea.fg-input { min-height: 7.5rem; resize: vertical; font-family: var(--fg-
 
 /* Components are block-level; before the script runs, show their raw text. */
 fg-prompt, fg-tasks, fg-field, fg-editor, fg-cases, fg-decision-grid, fg-transcript, fg-drift-log,
-fg-retriever, fg-token-counter, fg-temperature, fg-sort, fg-cost { display: block; }
+fg-retriever, fg-token-counter, fg-temperature, fg-sort, fg-cost, fg-quiz { display: block; }
 fg-append, fg-timer { display: inline-flex; }
 fg-prompt:not([data-ready]) { white-space: pre-wrap; font-family: var(--fg-font-mono); font-size: var(--fg-size-s); padding: var(--fg-space-4); border: var(--fg-line); border-radius: var(--fg-radius-m); }
 fg-tasks:not([data-ready]) { padding-left: 1.4em; }
@@ -1013,6 +1013,48 @@ fg-cost { display: block; margin: var(--fg-space-5) 0; padding: var(--fg-space-4
 .fg-cost__fields p { margin: 0 0 var(--fg-space-3); }
 .fg-cost__result ul { margin: 0; padding: var(--fg-space-3) var(--fg-space-4) var(--fg-space-3) calc(var(--fg-space-4) + 1.1em); border-radius: var(--fg-radius-m); background: var(--fg-paper); font-size: var(--fg-size-s); }
 
+/* ---------- fg-quiz ---------- */
+fg-quiz { display: block; margin: var(--fg-space-5) 0; counter-reset: fg-quiz; }
+.fg-quiz__part { margin: 0 0 var(--fg-space-6); }
+.fg-quiz__part > h3 { margin: 0 0 var(--fg-space-3); font: 700 var(--fg-size-xs)/1.4 var(--fg-font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-ink-soft); }
+.fg-quiz__q { counter-increment: fg-quiz; margin: 0 0 var(--fg-space-4); padding: var(--fg-space-4) var(--fg-space-5); border: var(--fg-line); border-left: 4px solid var(--fg-blue); border-radius: var(--fg-radius-m); background: var(--fg-sheet); }
+.fg-quiz__q[data-result="right"] { border-left-color: var(--fg-green); }
+.fg-quiz__q[data-result="wrong"] { border-left-color: var(--fg-red); }
+.fg-quiz__ask { margin: 0 0 var(--fg-space-3); font-weight: 700; }
+.fg-quiz__ask::before { content: counter(fg-quiz) ". "; color: var(--fg-blue); }
+.fg-quiz__ask .fg-chip { margin-left: var(--fg-space-2); vertical-align: 0.1em; }
+.fg-quiz__options { display: grid; gap: var(--fg-space-2); margin: 0; padding: 0; list-style: none; }
+.fg-quiz__option { display: flex; align-items: center; gap: var(--fg-space-3); width: 100%; min-height: 44px; padding: var(--fg-space-2) var(--fg-space-4); border: var(--fg-line); border-radius: var(--fg-radius-m); background: var(--fg-paper); color: var(--fg-ink); font: var(--fg-size-s)/1.4 var(--fg-font-ui); text-align: left; cursor: pointer; }
+.fg-quiz__option:hover:not(:disabled) { border-color: var(--fg-blue); background: var(--fg-blue-wash); }
+.fg-quiz__option:disabled { cursor: default; }
+.fg-quiz__options > li { margin: 0; }
+.fg-quiz__option::after { content: ""; flex: none; margin-left: auto; font: 700 var(--fg-size-xs)/1.3 var(--fg-font-ui); white-space: nowrap; }
+[data-state="other"] > .fg-quiz__option { opacity: 0.6; }
+[data-state="correct"] > .fg-quiz__option { border-color: var(--fg-green); background: var(--fg-green-wash); color: var(--fg-ink); opacity: 1; }
+[data-state="correct"] > .fg-quiz__option::after { content: "✓ Correct answer"; color: var(--fg-green); }
+[data-state="chosen-wrong"] > .fg-quiz__option { border-color: var(--fg-red); background: var(--fg-red-wash); color: var(--fg-ink); opacity: 1; }
+[data-state="chosen-wrong"] > .fg-quiz__option::after { content: "✗ Your answer"; color: var(--fg-red); }
+.fg-quiz__q[data-result="right"] [data-state="correct"] > .fg-quiz__option::after { content: "✓ Your answer"; }
+.fg-quiz__status { margin: var(--fg-space-3) 0 0; font: 700 var(--fg-size-s)/1.4 var(--fg-font-ui); }
+.fg-quiz__status:empty { display: none; }
+.fg-quiz__q[data-result="right"] .fg-quiz__status { color: var(--fg-green); }
+.fg-quiz__q[data-result="wrong"] .fg-quiz__status { color: var(--fg-red); }
+.fg-quiz__why { margin: var(--fg-space-2) 0 0; padding: var(--fg-space-3) var(--fg-space-4); border-radius: var(--fg-radius-m); background: var(--fg-blue-wash); font-size: var(--fg-size-s); }
+.fg-quiz__score { position: sticky; bottom: var(--fg-space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--fg-space-2) var(--fg-space-4); padding: var(--fg-space-3) var(--fg-space-4); border: var(--fg-line-strong); border-radius: var(--fg-radius-m); background: var(--fg-sheet); }
+.fg-quiz__tally { margin: 0; font: 700 var(--fg-size-s)/1.4 var(--fg-font-ui); }
+.fg-quiz__meter { flex: 1 1 8rem; height: 8px; border-radius: 999px; background: var(--fg-paper); overflow: hidden; }
+.fg-quiz__meter > span { display: block; height: 100%; background: var(--fg-blue); transition: width 0.2s ease; }
+/* Without JavaScript the quiz reads as a list, with the right answer marked. */
+fg-quiz:not([data-ready]) .fg-quiz__options { padding-left: 1.2em; list-style: disc; }
+fg-quiz:not([data-ready]) [data-correct]::after { content: " ✓"; font-weight: 700; }
+@media (forced-colors: active) {
+  .fg-quiz__meter { border: 1px solid CanvasText; }
+  .fg-quiz__meter > span { forced-color-adjust: none; background: CanvasText; }
+  [data-state="correct"] > .fg-quiz__option, [data-state="chosen-wrong"] > .fg-quiz__option { border-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .fg-quiz__meter > span { transition: none; } }
+@media print { .fg-quiz__score { position: static; } .fg-quiz__why[hidden] { display: block !important; } }
+
 /* SPDX-License-Identifier: MIT
  * =============================================================================
  * app/shell.css
@@ -1305,7 +1347,7 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
 <header class="app-bar">
   <button type="button" class="fg-btn fg-btn--quiet app-bar__menu" aria-controls="app-nav" aria-expanded="false">Steps</button>
   <a class="app-brand" href="#start">AI Field Guide <span>for architects</span></a>
-  <p class="app-bar__progress" aria-live="polite"><span data-progress-text>0 of 113 steps done</span></p>
+  <p class="app-bar__progress" aria-live="polite"><span data-progress-text>0 of 114 steps done</span></p>
   <fg-timer class="app-bar__timer"></fg-timer>
   <button type="button" class="fg-btn fg-btn--quiet app-bar__settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="app-bar__settings-text">Settings</span></button>
   <span class="app-bar__meter" aria-hidden="true"><span data-progress-bar></span></span>
@@ -1363,7 +1405,7 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
 </ol></details>
 <p class="app-nav__track">Skills in depth</p>
 <details class="app-nav__part" data-part="5" open>
-<summary class="app-nav__part-title" id="nav-part-5"><span>Part 5: Evaluate a skill</span> <small data-part-count="would-you-ship-it,test-when-it-fires,with-or-without,score-it-blind,build-your-eval-kit,run-one-test,automate-the-test-plan">0 of 7</small></summary>
+<summary class="app-nav__part-title" id="nav-part-5"><span>Part 5: Evaluate a skill</span> <small data-part-count="would-you-ship-it,test-when-it-fires,with-or-without,score-it-blind,build-your-eval-kit,run-one-test,automate-the-test-plan,quiz-parts-1-5">0 of 8</small></summary>
 <ol>
 <li><a href="#would-you-ship-it" data-nav="would-you-ship-it"><span class="app-nav__num">5.1</span><span>Would you ship it?<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">10 min</span></a></li>
 <li><a href="#test-when-it-fires" data-nav="test-when-it-fires"><span class="app-nav__num">5.2</span><span>Test when it fires<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">20 min</span></a></li>
@@ -1372,6 +1414,7 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
 <li><a href="#build-your-eval-kit" data-nav="build-your-eval-kit"><span class="app-nav__num">5.5</span><span>Build your eval kit<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">45 min</span></a></li>
 <li><a href="#run-one-test" data-nav="run-one-test"><span class="app-nav__num">5.6</span><span>Test a skill in Claude<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">15 min</span></a></li>
 <li><a href="#automate-the-test-plan" data-nav="automate-the-test-plan"><span class="app-nav__num">5.7</span><span>Automate the test plan<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">35 min</span></a></li>
+<li><a href="#quiz-parts-1-5" data-nav="quiz-parts-1-5"><span class="app-nav__num">5.8</span><span>Quiz: Parts 1 to 5<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">10 min</span></a></li>
 </ol></details>
 <details class="app-nav__part" data-part="6" open>
 <summary class="app-nav__part-title" id="nav-part-6"><span>Part 6: Skills that draft <span class="app-pill">In development</span></span> <small data-part-count="failures-first,anchor-on-a-template,harvest-the-gotchas,build-the-adr-author,is-the-author-worth-it">0 of 5</small></summary>
@@ -1530,10 +1573,10 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
     <p class="app-tb__tagline">Don&#x27;t just read about AI. Try it yourself.</p>
     <p class="app-tb__summary">In four short sessions, you’ll learn to work with an AI assistant more effectively, turn a useful prompt into a repeatable skill, understand why assistants go wrong, and ground them in your own sources – using made-up data-modelling and architecture examples. Nine more sessions take skills further, and nine on architecture practice cover keeping your own judgement, reviewing AI-made work, data definitions, the AI in your platforms, diagrams, MCP, agents, platform cost and build, buy or generate. It works with ChatGPT, Claude, Gemini or Microsoft Copilot.</p>
   </div>
-  <p class="app-tb__num"><small>Steps</small><strong>113</strong></p>
+  <p class="app-tb__num"><small>Steps</small><strong>114</strong></p>
   <dl class="app-tb__fields">
     <div><dt>Sessions</dt><dd>22 short sessions</dd></div>
-    <div><dt>Time</dt><dd>About 22 h 51 min</dd></div>
+    <div><dt>Time</dt><dd>About 23 h 1 min</dd></div>
     <div><dt>Works with</dt><dd>Any AI assistant</dd></div>
     <div><dt>Approach</dt><dd>Learn by doing</dd></div>
     <div><dt>Experience</dt><dd>No technical experience needed</dd></div>
@@ -11034,6 +11077,274 @@ Ground rules
   <button type="button" class="fg-btn app-done" data-done-for="automate-the-test-plan" aria-pressed="false">Mark step as done</button>
   <nav class="app-pager__links" aria-label="Previous and next step">
     <a class="app-pager__link" rel="prev" href="#run-one-test"><small>Previous step</small>5.6 Test a skill in Claude</a>
+    <a class="app-pager__link app-pager__link--next" rel="next" href="#quiz-parts-1-5"><small>Next step</small>5.8 Quiz: Parts 1 to 5</a>
+  </nav>
+</footer>
+</section>
+<section class="app-page" id="quiz-parts-1-5" data-lesson="quiz-parts-1-5" aria-labelledby="quiz-parts-1-5-title">
+<header class="app-tb">
+  <div class="app-tb__main">
+    
+    <h1 id="quiz-parts-1-5-title" tabindex="-1">Quiz: Parts 1 to 5</h1>
+    <p class="app-tb__summary">Fourteen questions on prompting, skills, why AI gets it wrong, grounding and evaluation. Each answer comes with the reason behind it.</p>
+  </div>
+  <p class="app-tb__num"><small>Step</small><strong>5.8</strong></p>
+  <dl class="app-tb__fields">
+    <div><dt>Part 5</dt><dd>Evaluate a skill</dd></div>
+    <div><dt>Time</dt><dd>10 min</dd></div>
+    <div><dt>Last reviewed</dt><dd>18 December 2026</dd></div>
+  </dl>
+</header>
+<div class="app-body">
+<aside class="fg-facilitator"><p>In a group session, run these questions in your own quiz tool, then use this page to go through the most-missed questions and their explanations.</p></aside>
+
+<p>Fourteen questions, one on each big idea from Parts 1 to 5. Choose an answer to see whether it’s right, and why. The first answer you choose is the one that counts. Two questions, 10 and 12, come from the Going deeper panels.</p>
+
+<fg-quiz key="parts-1-5" export-label="Quiz: Parts 1 to 5">
+
+<section class="fg-quiz__part">
+<h3>Part 1: Prompting</h3>
+<div class="fg-quiz__q" data-q="four-parts">
+  <p class="fg-quiz__ask">Which set makes up the four parts of a good prompt?</p>
+  <ul class="fg-quiz__options">
+    <li>Role, task, tone, length</li>
+    <li data-correct>Goal, context, output, boundaries</li>
+    <li>Context, examples, constraints, settings</li>
+    <li>Question, data, format, review</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> goal, context, output format and boundaries – the structure Part 1 applied to a weak definition.</p>
+</div>
+<div class="fg-quiz__q" data-q="missing-as-question">
+  <p class="fg-quiz__ask">You add this line to a prompt: “If something is missing, list it as a question rather than making it up.” What does it mainly do?</p>
+  <ul class="fg-quiz__options">
+    <li>Makes the answer identical every time you run it</li>
+    <li>Limits the model to your organisation’s documents</li>
+    <li data-correct>Stops the model filling the gaps with invented facts</li>
+    <li>Makes the model think for longer before answering</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> it is a boundary – one of the four parts of a good prompt. It makes the model ask instead of invent, which is the behaviour you want for glossary and model work.</p>
+</div>
+</section>
+
+<section class="fg-quiz__part">
+<h3>Part 2: Reusable skills</h3>
+<div class="fg-quiz__q" data-q="reads-first">
+  <p class="fg-quiz__ask">When deciding whether to use a skill, what does the model read first?</p>
+  <ul class="fg-quiz__options">
+    <li data-correct>Only the skill’s name and its one-line description</li>
+    <li>The skill’s full set of instructions</li>
+    <li>Any scripts the skill contains</li>
+    <li>Your memory and custom instructions</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> the description is the trigger, and the rest of the skill is loaded only if it looks relevant (progressive disclosure). That is why vague or overlapping descriptions cause misfires.</p>
+</div>
+<div class="fg-quiz__q" data-q="not-for-line">
+  <p class="fg-quiz__ask">A skill’s description says “Not for columns, data types or SQL”. Someone asks for a table with columns and data types. What should you expect?</p>
+  <ul class="fg-quiz__options">
+    <li>The skill refuses and explains what it is for</li>
+    <li>The model hands over to a more suitable skill</li>
+    <li>The request fails with an out-of-scope error</li>
+    <li data-correct>The model may produce the table anyway</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> a “not for” line guides the model but doesn’t enforce anything. When we tried it, the model said the skill wasn’t for physical models, then produced the table anyway. Boundaries have to be tested, not assumed.</p>
+</div>
+<div class="fg-quiz__q" data-q="shared-scripts">
+  <p class="fg-quiz__ask">A colleague shares a skill from a public catalogue. It includes scripts – code that can run. What should you do before installing it?</p>
+  <ul class="fg-quiz__options">
+    <li>Install it – skills run in a sealed-off area, so scripts can’t do harm</li>
+    <li data-correct>Read everything in it, scripts included, and check where it came from</li>
+    <li>Install it if the catalogue shows plenty of stars and downloads</li>
+    <li>Ask the assistant to confirm the skill is safe to use</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> scripts can run before or after a skill, and the text can hide instructions to send data out or call tools. Treat community skills as inspiration, not drop-in reuse.</p>
+</div>
+</section>
+
+<section class="fg-quiz__part">
+<h3>Part 3: Why AI gets it wrong</h3>
+<div class="fg-quiz__q" data-q="same-prompt-1000">
+  <p class="fg-quiz__ask">You run exactly the same prompt 1,000 times, with the model set to be as consistent as possible. What should you expect?</p>
+  <ul class="fg-quiz__options">
+    <li>Identical answers every time</li>
+    <li>Identical answers, provided memory is switched off</li>
+    <li>A different answer on nearly every run</li>
+    <li data-correct>Mostly the same, but not guaranteed</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> the Richard Feynman example – at near-zero temperature, 1,000 runs matched for the first 102 tokens, then split between “Queens, New York” and “New York City”. Consistency has to come from controls around the model.</p>
+</div>
+<div class="fg-quiz__q" data-q="explains-itself">
+  <p class="fg-quiz__ask">You ask a model to explain how it arrived at an answer. How far can you trust that explanation?</p>
+  <ul class="fg-quiz__options">
+    <li>Fully – newer models report the steps they actually took</li>
+    <li>Fully, if you ask it to show its working step by step</li>
+    <li>Only when the explanation comes with citations</li>
+    <li data-correct>Not much – it is a plausible story, not a true account</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> vendor research into how models work shows they plan ahead (the “rabbit” and “habit” rhyme example) and misdescribe their own method when asked.</p>
+</div>
+</section>
+
+<section class="fg-quiz__part">
+<h3>Part 4: Grounding with RAG</h3>
+<div class="fg-quiz__q" data-q="answer-only-from">
+  <p class="fg-quiz__ask">You paste a policy into a prompt and tell the model to “answer only from this policy”. How far can you rely on that instruction?</p>
+  <ul class="fg-quiz__options">
+    <li>Fully – once told, the model cannot use anything else it knows</li>
+    <li>Fully, as long as the whole policy fits in the prompt</li>
+    <li data-correct>Not fully – it may still mix in facts from outside the policy</li>
+    <li>Not at all – models ignore instructions about sources</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> the instruction is a request (a soft control). Back it with checks, cheapest first: is each quote word for word in the policy, does the answer follow the required format, then human review where an error costs most.</p>
+</div>
+<div class="fg-quiz__q" data-q="knows-your-documents">
+  <p class="fg-quiz__ask">A vendor says their assistant “knows your documents”. Which question matters most?</p>
+  <ul class="fg-quiz__options">
+    <li>How many pages can it take in at once, and how fast does it answer?</li>
+    <li>Which AI model sits behind it?</li>
+    <li data-correct>How are documents kept current, and who can see what?</li>
+    <li>Does it search by keyword or by meaning?</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> where the documents come from, how current they are and whose permissions apply decide whether the answers can be trusted – and whether people only see what they are allowed to read.</p>
+</div>
+<div class="fg-quiz__q" data-q="permissions-risk">
+  <p class="fg-quiz__ask">An AI assistant built into a platform you already use respects existing file permissions. What risk remains? <span class="fg-chip">Going deeper</span></p>
+  <ul class="fg-quiz__options">
+    <li>None – people only see what they could already open</li>
+    <li data-correct>Files shared too widely become easy to find</li>
+    <li>It may ignore permissions when a request sounds urgent</li>
+    <li>It cannot answer from files that have restricted access</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> from Going deeper in Part 4 (permissions): platform AI that respects existing permissions moves the problem to oversharing. A file that was open to everyone but never found is now one question away.</p>
+</div>
+</section>
+
+<section class="fg-quiz__part">
+<h3>Part 5: Evaluate a skill</h3>
+<div class="fg-quiz__q" data-q="when-it-fires">
+  <p class="fg-quiz__ask">You are testing when a skill fires – that is, when the assistant chooses to use it. What should the test check?</p>
+  <ul class="fg-quiz__options">
+    <li data-correct>It fires when it should, and stays out when it shouldn’t</li>
+    <li>It fires on every request that mentions its subject, so nothing is missed</li>
+    <li>It fires on the requests it was written for – nothing more is needed</li>
+    <li>Its output follows the format the skill sets out</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> both directions matter. The course set at least 8 out of 10 for each. Version A, with its broad description, scored 5 out of 10 on near misses and failed; version B passed.</p>
+</div>
+<div class="fg-quiz__q" data-q="model-as-scorer">
+  <p class="fg-quiz__ask">You use a model, instead of a person, to score outputs. What is the main concern? <span class="fg-chip">Going deeper</span></p>
+  <ul class="fg-quiz__options">
+    <li>It is far less accurate than people, so its scores can’t be used</li>
+    <li data-correct>It can be biased – by order, length or towards its own work</li>
+    <li>It cannot apply simple pass-or-fail checks consistently</li>
+    <li>It costs more per answer than paying people to review them</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> from Going deeper in Part 5 (a model as scorer): in the study most often quoted (Zheng et al., 2023), GPT-4 agreed with people about as often as people agree with each other, so the concern is bias, not general unreliability. Shuffle the pairs, use a script for mechanical checks, and don’t let a model mark its own work unchecked.</p>
+</div>
+<div class="fg-quiz__q" data-q="keep-tests-aside">
+  <p class="fg-quiz__ask">You are improving a skill against a set of test requests. Why keep some of them aside, unused, until the end?</p>
+  <ul class="fg-quiz__options">
+    <li>To cut the cost of running the tests</li>
+    <li>Because results become unreliable beyond about 20 requests</li>
+    <li>So there are spares if some of the first set turn out to be faulty</li>
+    <li data-correct>To check the improvement is real, not just fitted to the tests</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> tuning a skill until it passes its own tests is overfitting. Tune on about 60% of the requests and keep 40% back as an independent check.</p>
+</div>
+<div class="fg-quiz__q" data-q="good-check">
+  <p class="fg-quiz__ask">What makes a good pass-or-fail check in a test plan?</p>
+  <ul class="fg-quiz__options">
+    <li data-correct>Two experts would mark it the same way</li>
+    <li>It gives a quality score from 1 to 10, so small gains show up</li>
+    <li>It is written by the model that wrote the skill, which knows it best</li>
+    <li>Any reasonable answer would pass it</li>
+  </ul>
+  <p class="fg-quiz__why"><strong>Why:</strong> “check the checks”. A check experts would mark differently measures opinion, not the skill. Part 5 also covered planting flaws to see whether the plan catches them, and running the evaluation in a fresh chat so the model isn’t marking its own work.</p>
+</div>
+</section>
+
+</fg-quiz>
+
+<details class="fg-architect">
+  <summary>Which of these ideas belong in your organisation’s AI guidance?</summary>
+  <figure class="fg-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="fig-quiz-five-controls-title fig-quiz-five-controls-desc"><defs><marker id="fig-quiz-five-controls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-five-controls-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-five-controls-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-five-controls-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-five-controls-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-quiz-five-controls-title">One control from each part</title>
+  <desc id="fig-quiz-five-controls-desc">Five rows, one for each part. Prompting: set boundaries, so the model asks instead of inventing. Skills: read a shared skill before installing it. Why AI gets it wrong: put consistency in controls around the model. Grounding: back a "use only this" request with checks. Evaluation: test both directions, and keep some tests aside.</desc>
+  <rect class="m-input" x="0" y="0" width="360" height="52" rx="6"/>
+  <text class="t-small t-bold" x="12" y="22">1 Prompting</text>
+  <text class="t-small t-soft" x="12" y="42">Set boundaries: ask, don’t invent</text>
+  <rect class="m-input" x="0" y="62" width="360" height="52" rx="6"/>
+  <text class="t-small t-bold" x="12" y="84">2 Skills</text>
+  <text class="t-small t-soft" x="12" y="104">Read a shared skill before installing</text>
+  <rect class="m-model" x="0" y="124" width="360" height="52" rx="6"/>
+  <text class="t-small t-bold" x="12" y="146">3 Why AI gets it wrong</text>
+  <text class="t-small t-soft" x="12" y="166">Consistency comes from controls</text>
+  <rect class="m-context" x="0" y="186" width="360" height="52" rx="6"/>
+  <text class="t-small t-bold" x="12" y="208">4 Grounding</text>
+  <text class="t-small t-soft" x="12" y="228">Back “use only this” with checks</text>
+  <rect class="m-right" x="0" y="248" width="360" height="52" rx="6"/>
+  <text class="t-small t-bold" x="12" y="270">5 Evaluation</text>
+  <text class="t-small t-soft" x="12" y="290">Test both ways; keep tests aside</text>
+</svg>
+  <figcaption><strong>One control from each part.</strong> Each part of the course ends in something an organisation can make standard practice, not leave to each person.
+  <small>Drawn from the quiz’s explanations.</small></figcaption>
+  </figure>
+  <h4>The pattern</h4>
+  <p>Controls around a component you can’t fully trust. Architects already design this way for networks, third-party services and anything that can fail. The quiz’s answers keep landing in the same place: the model is useful, and the controls around it make it dependable.</p>
+  <h4>What is really being decided</h4>
+  <p>Which of these become standard practice, written into guidance and checked, and which stay as individual habits.</p>
+  <h4>The forces</h4>
+  <p>The cost of checking against the cost of an error, how fast the tools change, and how much people already know.</p>
+  <h4>Left open</h4>
+  <ul>
+    <li>Which one of these would you put in your organisation’s AI guidance first?</li>
+    <li>Who checks that a shared skill has been tested before others rely on it?</li>
+  </ul>
+</details>
+
+<details class="fg-deeper">
+  <summary>Why a quiz helps you remember</summary>
+  <figure class="fg-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 228" role="img" aria-labelledby="fig-quiz-testing-effect-title fig-quiz-testing-effect-desc"><defs><marker id="fig-quiz-testing-effect-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-testing-effect-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-testing-effect-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-testing-effect-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-quiz-testing-effect-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-quiz-testing-effect-title">Testing beats rereading, after a delay</title>
+  <desc id="fig-quiz-testing-effect-desc">Two columns. Five minutes later: rereading remembered more. Two days or a week later: being tested remembered more. Rereaders also felt more confident.</desc>
+  <rect class="m-plain" x="0" y="0" width="172" height="148" rx="6"/>
+  <text class="t-small t-bold" x="12" y="26">5 minutes later</text>
+  <text class="t-small" x="12" y="62">Rereading</text>
+  <text class="t-small" x="12" y="82">remembered</text>
+  <text class="t-small" x="12" y="102">more</text>
+  <rect class="m-right" x="188" y="0" width="172" height="148" rx="6"/>
+  <text class="t-small t-bold" x="200" y="26">2 days or a week</text>
+  <text class="t-small" x="200" y="62">Being tested</text>
+  <text class="t-small" x="200" y="82">remembered</text>
+  <text class="t-small" x="200" y="102">substantially more</text>
+  <rect class="m-plain" x="0" y="164" width="360" height="64" rx="6"/>
+  <text class="t-small t-soft" x="12" y="190">Rereaders felt more confident,</text>
+  <text class="t-small t-soft" x="12" y="210">and remembered less later</text>
+</svg>
+  <figcaption><strong>Testing beats rereading, after a delay.</strong> Straight after studying, rereading did slightly better. Two days and a week later, the students who had been tested remembered more.
+  <small>Source: Roediger and Karpicke, Psychological Science, 2006. Drawn without the study’s numbers.</small></figcaption>
+  </figure>
+  <p>Answering questions isn’t only a way to measure what you know. It also helps you keep it. Psychologists call this the testing effect. In a study by Henry Roediger and Jeffrey Karpicke, published in 2006, students read short prose passages. Some reread them, and others took recall tests instead, with no feedback. When the final test came five minutes later, rereading did better. When it came two days or a week later, the students who had been tested remembered substantially more, even though the rereaders felt more confident. In the authors’ words: “Testing is a powerful means of improving learning, not just assessing it.”</p>
+  <p>This quiz adds feedback, the explanation after each answer, which the students in that study didn’t get. Come back to it in a week, and see what you still know.</p>
+  <h4>Read more</h4>
+  <ul>
+    <li><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer">Roediger and Karpicke (2006): Test-enhanced learning</a></li>
+  </ul>
+</details>
+
+<fg-tasks hint="Try the exercise in your own AI assistant before moving on.">
+  <li>I answered all fourteen questions.</li>
+  <li>I read the explanation for every question I got wrong.</li>
+</fg-tasks>
+</div>
+<fg-field key="notes" label="What did you notice? What would you ask next?" export-label="My notes" rows="4"
+  placeholder="I noticed… / I still wonder…"
+  hint="Private notes, saved in this browser. Jot down surprising results, questions or errors worth checking."></fg-field>
+<footer class="app-pager">
+  <button type="button" class="fg-btn app-done" data-done-for="quiz-parts-1-5" aria-pressed="false">Mark step as done</button>
+  <nav class="app-pager__links" aria-label="Previous and next step">
+    <a class="app-pager__link" rel="prev" href="#automate-the-test-plan"><small>Previous step</small>5.7 Automate the test plan</a>
     <a class="app-pager__link app-pager__link--next" rel="next" href="#failures-first"><small>Next step</small>6.1 Start from a bad draft</a>
   </nav>
 </footer>
@@ -11253,7 +11564,7 @@ Ground rules
 <footer class="app-pager">
   <button type="button" class="fg-btn app-done" data-done-for="failures-first" aria-pressed="false">Mark step as done</button>
   <nav class="app-pager__links" aria-label="Previous and next step">
-    <a class="app-pager__link" rel="prev" href="#automate-the-test-plan"><small>Previous step</small>5.7 Automate the test plan</a>
+    <a class="app-pager__link" rel="prev" href="#quiz-parts-1-5"><small>Previous step</small>5.8 Quiz: Parts 1 to 5</a>
     <a class="app-pager__link app-pager__link--next" rel="next" href="#anchor-on-a-template"><small>Next step</small>6.2 Anchor it on a template</a>
   </nav>
 </footer>
@@ -30791,7 +31102,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
 </section>
     <footer class="app-footer">
       <p>This guide runs entirely in your browser. Your progress and notes are stored on this device only; nothing is sent from this page. Your AI assistant is a separate service with its own data, memory and retention settings.</p>
-      <p>AI Field Guide for architects, version 5.3.38. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
+      <p>AI Field Guide for architects, version 5.3.39. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
     </footer>
   </main>
 </div>
@@ -30829,7 +31140,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
   </form>
 </dialog>
 
-<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.38","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"run-one-test","label":"5.6","title":"Test a skill in Claude","part":5},{"id":"automate-the-test-plan","label":"5.7","title":"Automate the test plan","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
+<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.39","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"run-one-test","label":"5.6","title":"Test a skill in Claude","part":5},{"id":"automate-the-test-plan","label":"5.7","title":"Automate the test plan","part":5},{"id":"quiz-parts-1-5","label":"5.8","title":"Quiz: Parts 1 to 5","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
 <script type="text/plain" id="fg-data-adr-author-skill">---
 name: adr-author
 description: Use when someone has made or is about to record an architecture decision and wants it written up as an ADR, even if they only give one line. Drafts one MADR 4.0 record from their decision, drivers and sources. Not for choosing between options on their behalf, comparing options without a decision, or reviewing an existing ADR.
@@ -36060,6 +36371,139 @@ class FgPrompt extends fg.Element {
   }
 }
 customElements.define('fg-prompt', FgPrompt);
+
+// SPDX-License-Identifier: MIT
+// =============================================================================
+// lib/components/fg-quiz.js
+//
+// A self-marking quiz written in the lesson's own markup. Each question shows
+// its options as buttons; choosing one locks the question, marks it right or
+// wrong, shows the correct answer and reveals the explanation. A score panel
+// keeps count, and "Start again" clears every answer. Without JavaScript the
+// markup reads as a plain list, with the correct option marked.
+// Usage:      <fg-quiz key="parts-1-5">
+//               <section class="fg-quiz__part"><h3>Part 1: Prompting</h3>
+//                 <div class="fg-quiz__q" data-q="q1">
+//                   <p class="fg-quiz__ask">Question text</p>
+//                   <ul class="fg-quiz__options"><li>Wrong</li><li data-correct>Right</li></ul>
+//                   <p class="fg-quiz__why"><strong>Why:</strong> explanation</p>
+//                 </div>
+//               </section>
+//             </fg-quiz>
+// Attributes: key           store key (default "quiz")
+//             export-label  heading in exported notes (default "Quiz")
+// Saved as:   { <question id>: chosen option text }
+// Authors: Vinod Ralh, Claude Code
+// =============================================================================
+'use strict';
+
+class FgQuiz extends fg.Element {
+  setup() {
+    this.storePath = this.path('quiz');
+    this.questions = [...this.querySelectorAll('.fg-quiz__q')].map((el) => this.readQuestion(el));
+    if (!this.questions.length) throw new Error('fg-quiz: no .fg-quiz__q questions inside');
+    const ids = this.questions.map((q) => q.id);
+    if (new Set(ids).size !== ids.length) throw new Error('fg-quiz: duplicate data-q ids');
+
+    for (const q of this.questions) {
+      q.status = document.createElement('p');
+      q.status.className = 'fg-quiz__status';
+      q.status.setAttribute('aria-live', 'polite');
+      q.why.before(q.status);
+      const list = q.el.querySelector('.fg-quiz__options');
+      q.buttons = q.options.map((li) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'fg-quiz__option';
+        button.append(...li.childNodes);
+        li.append(button);
+        button.addEventListener('click', () => this.choose(q, li.dataset.text));
+        return button;
+      });
+      list.setAttribute('role', 'list');
+    }
+
+    this.insertAdjacentHTML('beforeend', `
+      <div class="fg-quiz__score" aria-live="polite">
+        <p class="fg-quiz__tally"></p>
+        <div class="fg-quiz__meter" aria-hidden="true"><span></span></div>
+        <button type="button" class="fg-btn fg-btn--small" data-restart>Start again</button>
+      </div>`);
+    this.querySelector('[data-restart]').addEventListener('click', () => {
+      fg.store.set(this.storePath, {});
+      this.render();
+    });
+    this.render();
+  }
+
+  /** Read one question's markup, failing loudly on an author mistake. */
+  readQuestion(el) {
+    const id = el.dataset.q;
+    if (!id) throw new Error('fg-quiz: a question has no data-q id');
+    const options = [...el.querySelectorAll('.fg-quiz__options > li')];
+    const correct = options.filter((li) => li.hasAttribute('data-correct'));
+    const why = el.querySelector('.fg-quiz__why');
+    if (options.length < 2) throw new Error(`fg-quiz: question "${id}" needs at least two options`);
+    if (correct.length !== 1) throw new Error(`fg-quiz: question "${id}" needs exactly one data-correct option`);
+    if (!why) throw new Error(`fg-quiz: question "${id}" has no .fg-quiz__why explanation`);
+    options.forEach((li) => { li.dataset.text = li.textContent.trim(); });
+    return { id, el, options, why, correct: correct[0].dataset.text, ask: el.querySelector('.fg-quiz__ask')?.textContent.trim() ?? id };
+  }
+
+  /** Saved answers, ignoring questions and options no longer in the quiz. */
+  answers() {
+    const saved = fg.store.get(this.storePath, {});
+    return Object.fromEntries(this.questions
+      .filter((q) => q.options.some((li) => li.dataset.text === saved[q.id]))
+      .map((q) => [q.id, saved[q.id]]));
+  }
+
+  choose(q, text) {
+    const answers = this.answers();
+    if (answers[q.id]) return;                     // the first answer counts
+    fg.store.set(this.storePath, { ...answers, [q.id]: text });
+    this.render();
+  }
+
+  render() {
+    const answers = this.answers();
+    let right = 0;
+    for (const q of this.questions) {
+      const chosen = answers[q.id];
+      const done = Boolean(chosen);
+      if (chosen === q.correct) right += 1;
+      q.el.toggleAttribute('data-answered', done);
+      q.el.dataset.result = done ? (chosen === q.correct ? 'right' : 'wrong') : '';
+      q.options.forEach((li, i) => {
+        const button = q.buttons[i];
+        const isCorrect = li.dataset.text === q.correct;
+        const isChosen = li.dataset.text === chosen;
+        button.disabled = done;
+        button.setAttribute('aria-pressed', String(isChosen));
+        li.dataset.state = !done ? '' : isCorrect ? 'correct' : isChosen ? 'chosen-wrong' : 'other';
+      });
+      q.status.textContent = !done ? '' : chosen === q.correct ? 'Correct.' : `Not quite. The answer is: ${q.correct}`;
+      q.why.hidden = !done;
+    }
+    const answered = Object.keys(answers).length;
+    const total = this.questions.length;
+    this.querySelector('.fg-quiz__tally').textContent = answered === total
+      ? `You scored ${right} out of ${total}.`
+      : `${answered} of ${total} answered · ${right} correct so far`;
+    this.querySelector('.fg-quiz__meter span').style.width = `${Math.round((answered / total) * 100)}%`;
+    this.querySelector('[data-restart]').hidden = answered === 0;
+  }
+
+  toMarkdown() {
+    const answers = this.answers();
+    if (!Object.keys(answers).length) return '';
+    const right = this.questions.filter((q) => answers[q.id] === q.correct).length;
+    const missed = this.questions.filter((q) => answers[q.id] && answers[q.id] !== q.correct);
+    return `**${this.attr('export-label', 'Quiz')}**\n\nScore: ${right} out of ${Object.keys(answers).length} answered (${this.questions.length} questions).`
+      + (missed.length ? `\n\nTo revisit:\n${missed.map((q) => `- ${q.ask}`).join('\n')}` : '');
+  }
+}
+customElements.define('fg-quiz', FgQuiz);
 
 // SPDX-License-Identifier: MIT
 // =============================================================================
