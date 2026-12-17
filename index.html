@@ -6,7 +6,7 @@
 <title>AI Field Guide for architects</title>
 <meta name="description" content="Practical AI for architects in 22 short sessions, in three tracks: the foundations (prompting, reusable skills, why AI gets it wrong, grounding with RAG), skills in depth, and architecture practice, from keeping your own judgement to MCP, agents and build, buy or generate. Works with any AI assistant.">
 <meta name="author" content="Vinod Ralh">
-<meta name="generator" content="fg build 5.3.36">
+<meta name="generator" content="fg build 5.3.37">
 <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1a2c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -1370,7 +1370,7 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
 <li><a href="#with-or-without" data-nav="with-or-without"><span class="app-nav__num">5.3</span><span>With or without<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">15 min</span></a></li>
 <li><a href="#score-it-blind" data-nav="score-it-blind"><span class="app-nav__num">5.4</span><span>Score it blind<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">20 min</span></a></li>
 <li><a href="#build-your-eval-kit" data-nav="build-your-eval-kit"><span class="app-nav__num">5.5</span><span>Build your eval kit<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">45 min</span></a></li>
-<li><a href="#run-one-test" data-nav="run-one-test"><span class="app-nav__num">5.6</span><span>Watch a test plan run in Claude Code<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">20 min</span></a></li>
+<li><a href="#run-one-test" data-nav="run-one-test"><span class="app-nav__num">5.6</span><span>Test a skill in Claude<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">15 min</span></a></li>
 <li><a href="#automate-the-test-plan" data-nav="automate-the-test-plan"><span class="app-nav__num">5.7</span><span>Automate the test plan<span class="app-nav__state fg-visually-hidden"></span></span><span class="app-nav__mins">35 min</span></a></li>
 </ol></details>
 <details class="app-nav__part" data-part="6" open>
@@ -1533,7 +1533,7 @@ button.app-pager__link { font-size: var(--fg-size-m); cursor: pointer; }
   <p class="app-tb__num"><small>Steps</small><strong>113</strong></p>
   <dl class="app-tb__fields">
     <div><dt>Sessions</dt><dd>22 short sessions</dd></div>
-    <div><dt>Time</dt><dd>About 22 h 56 min</dd></div>
+    <div><dt>Time</dt><dd>About 22 h 51 min</dd></div>
     <div><dt>Works with</dt><dd>Any AI assistant</dd></div>
     <div><dt>Approach</dt><dd>Learn by doing</dd></div>
     <div><dt>Experience</dt><dd>No technical experience needed</dd></div>
@@ -9625,7 +9625,7 @@ A booking is a confirmed commitment to reserve a venue for use by a customer. Th
 </section>
 
 <aside class="fg-callout" data-kind="note">
-<p><strong>Next, step <a href="#run-one-test">5.6</a>: watch the test plan run in Claude Code.</strong> Seventy chats by hand is slow, so a tool runs them for you. If you have Claude Code, you can run it yourself. Then step <a href="#automate-the-test-plan">5.7</a> looks at the other tools:</p>
+<p><strong>Next, step <a href="#run-one-test">5.6</a>: test a skill in Claude.</strong> Seventy chats by hand is slow. With one copied prompt, a tool writes tests, runs them and shows you the results. If you have Claude’s desktop app, you can run it yourself. Then step <a href="#automate-the-test-plan">5.7</a> runs the plan in other tools:</p>
 <ul>
   <li><strong>What a test runner does,</strong> and which one you can use: Claude Code, Cowork, Codex, or what’s possible with only ChatGPT in the browser.</li>
   <li><strong>Three worked examples.</strong> The kit’s ChatGPT plan, run in Claude Code, in Codex and with skill-creator, each in under fifteen minutes.</li>
@@ -9809,7 +9809,7 @@ A booking is a confirmed commitment to reserve a venue for use by a customer. Th
   <button type="button" class="fg-btn app-done" data-done-for="build-your-eval-kit" aria-pressed="false">Mark step as done</button>
   <nav class="app-pager__links" aria-label="Previous and next step">
     <a class="app-pager__link" rel="prev" href="#score-it-blind"><small>Previous step</small>5.4 Score it blind</a>
-    <a class="app-pager__link app-pager__link--next" rel="next" href="#run-one-test"><small>Next step</small>5.6 Watch a test plan run in Claude Code</a>
+    <a class="app-pager__link app-pager__link--next" rel="next" href="#run-one-test"><small>Next step</small>5.6 Test a skill in Claude</a>
   </nav>
 </footer>
 </section>
@@ -9817,23 +9817,246 @@ A booking is a confirmed commitment to reserve a venue for use by a customer. Th
 <header class="app-tb">
   <div class="app-tb__main">
     
-    <h1 id="run-one-test-title" tabindex="-1">Watch a test plan run in Claude Code</h1>
-    <p class="app-tb__summary">See a tool run the eval kit’s whole test plan: Claude Code’s own test command, run live on version A of the skill, and how to read its report.</p>
+    <h1 id="run-one-test-title" tabindex="-1">Test a skill in Claude</h1>
+    <p class="app-tb__summary">Test a skill in the Claude desktop app with one copied prompt: skill-creator writes its own tests, runs them with and without the skill, and shows you the results.</p>
   </div>
   <p class="app-tb__num"><small>Step</small><strong>5.6</strong></p>
   <dl class="app-tb__fields">
     <div><dt>Part 5</dt><dd>Evaluate a skill</dd></div>
-    <div><dt>Time</dt><dd>20 min</dd></div>
+    <div><dt>Time</dt><dd>15 min</dd></div>
     <div><dt>Last reviewed</dt><dd>18 December 2026</dd></div>
   </dl>
 </header>
 <div class="app-body">
-<aside class="fg-facilitator"><p>Run the worked example live. Set up the folder before the session, and run part 2 beforehand too, so you start from the files: the run itself takes about eight minutes and roughly $3 of usage. People without Claude Code watch, and anyone who has it can follow along. Before you open the report, ask the room what verdict they expect. Phase 1 said fix.</p></aside>
+<aside class="fg-facilitator"><p>Run this live in the Claude desktop app, and try it once before the session. People without Claude watch. While it runs, ask the room what they expect: will the skill beat no skill, for a skill we built to be faulty? Phase 1 said fix.</p></aside>
 
-<p>Step <a href="#build-your-eval-kit">5.5</a> left you with a test plan. Run by hand, it’s about 70 chats and three hours. A tool can run it for you. This step shows one: Claude Code’s own command for testing skills, running the kit’s ChatGPT plan on version A of the skill.</p>
-<p>If you have Claude Code, follow along on your own machine. If you don’t, watch the run in the session, or read the worked example below.</p>
-<aside class="fg-callout" data-kind="note"><p><strong>Why Claude Code, and not ChatGPT?</strong> As of December 2026, you can’t automate a skill test in ChatGPT in the browser, or in Claude’s chat app. When we tried, ChatGPT didn’t start the helper chats, called subagents, that a test needs. Automated testing lives in each vendor’s tools for developers. Anthropic’s Claude Code has a command for it. OpenAI’s Codex can do it with some setup, as step <a href="#automate-the-test-plan">5.7</a> shows. If your organisation hasn’t offered it, ask: it may only need switching on. Until then, the four chats in “Try one of each” in step 5.5 let you try the method in ChatGPT.</p></aside>
+<p>Step <a href="#build-your-eval-kit">5.5</a> left you with a test plan, and running it by hand takes about 70 chats. Here’s the quickest way to see a tool test a skill: one prompt, and Anthropic’s skill-creator does the rest.</p>
+<aside class="fg-callout" data-kind="note"><p><strong>In development.</strong> We haven’t run this exact prompt in the desktop app ourselves yet. Our earlier skill-creator run, on the good copy of the skill, is in phase 3 of step 5.5.</p></aside>
+<aside class="fg-callout" data-kind="note"><p><strong>Why Claude, and not ChatGPT?</strong> As of December 2026, you can’t automate a skill test in ChatGPT in the browser. When we tried, it didn’t start the helper chats, called subagents, that a test needs. Until that changes, “Try one of each” in step 5.5 lets you try the method in ChatGPT by hand.</p></aside>
 <p>When this step mentions phase 1, 2, 3, 4 or 5, it means the phases of step 5.5.</p>
+
+<section class="fg-phase">
+<h3><span class="fg-phase__n">1</span> Get ready</h3>
+<ul>
+  <li><strong>Use the Claude desktop app, in Cowork if you have it.</strong> In Cowork, skill-creator runs each test with the skill and without it. In an ordinary chat it runs tests one at a time and skips the side without the skill.</li>
+  <li><strong>Turn skill-creator on</strong> under <strong>Customize &gt; Skills</strong>. Skills need code execution switched on.</li>
+</ul>
+</section>
+
+<section class="fg-phase">
+<h3><span class="fg-phase__n">2</span> Run the test</h3>
+<p>Start a new chat. Copy this prompt and send it. The skill is version A, the copy with the planted flaws, and it’s already in the prompt.</p>
+<fg-prompt source="eval-flawed-skill" label="In a new chat">Use skill-creator to evaluate the attached skill, entity-definition-review. The skill is below.
+
+- Don't change the skill.
+- Write your own test cases: some requests that should trigger the skill, some near misses that shouldn't, and 3 to 5 review tasks, each with pass or fail checks.
+- Run each task with the skill and without it.
+- Grade the results.
+- Then show me the review page, with the outputs and the benchmark.</fg-prompt>
+<p>It takes a few minutes. skill-creator may show you its test cases first and ask if they look right. Read them, then agree.</p>
+</section>
+
+<section class="fg-phase">
+<h3><span class="fg-phase__n">3</span> Read the review page</h3>
+<p>The review page has two tabs. <strong>Outputs</strong> shows each answer with its marks. <strong>Benchmark</strong> shows how many checks passed with the skill and without it, and the time and tokens each side used. Ask four questions:</p>
+<ul>
+  <li><strong>Did the skill beat no skill?</strong> Compare the two pass rates on the Benchmark tab.</li>
+  <li><strong>What did it test?</strong> skill-creator wrote these tests itself. Are they the tests you’d have chosen, and do they go near the four planted flaws?</li>
+  <li><strong>Which checks only the skill could pass?</strong> A check that asks for the skill’s own table or labels always favours the skill. Look past those.</li>
+  <li><strong>Did it really test firing?</strong> In our earlier run it asked helpers to pick from a list of skills, which its own notes called an upper limit. Firing in a real chat can be worse.</li>
+</ul>
+<p>Then apply the rule from phase 1. Does your verdict match phase 1’s fix?</p>
+</section>
+
+<p>Step <a href="#automate-the-test-plan">5.7</a> goes further: other tools, your own test plan in place of skill-creator’s tests, and what automation can’t fix.</p>
+
+<details class="fg-architect">
+  <summary>Where should skill testing live?</summary>
+  <figure class="fg-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="fig-eval-where-testing-lives-title fig-eval-where-testing-lives-desc"><defs><marker id="fig-eval-where-testing-lives-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-eval-where-testing-lives-title">Where a skill can be tested</title>
+  <desc id="fig-eval-where-testing-lives-desc">Three boxes, one above the other. ChatGPT in the browser: try a skill by hand, one chat at a time. Claude's desktop app with Cowork: skill-creator writes and runs tests, with and without the skill. Developer tools, Claude Code and Codex: run the whole plan, several times, and repeat it.</desc>
+  <rect class="m-input" x="0" y="0" width="360" height="84" rx="6"/>
+  <text class="t-small t-bold" x="12" y="26">ChatGPT in the browser</text>
+  <text class="t-small t-soft" x="12" y="50">Try a skill by hand,</text>
+  <text class="t-small t-soft" x="12" y="68">one chat at a time</text>
+  <rect class="m-context" x="0" y="104" width="360" height="84" rx="6"/>
+  <text class="t-small t-bold" x="12" y="130">Claude’s desktop app, in Cowork</text>
+  <text class="t-small t-soft" x="12" y="154">skill-creator writes and runs tests,</text>
+  <text class="t-small t-soft" x="12" y="172">with and without the skill</text>
+  <rect class="m-model" x="0" y="208" width="360" height="92" rx="6"/>
+  <text class="t-small t-bold" x="12" y="234">Developer tools</text>
+  <text class="t-small" x="12" y="258">Claude Code, Codex</text>
+  <text class="t-small t-soft" x="12" y="282">The whole plan, run again and again</text>
+</svg>
+  <figcaption><strong>Where a skill can be tested.</strong> The browser chat can only try a skill by hand. Claude’s desktop app and the developer tools can run tests for you.
+  <small>As of December 2026.</small></figcaption>
+  </figure>
+  <h4>The pattern</h4>
+  <p>A build pipeline. Tests run in the tools that build the product, not in the product people use.</p>
+  <h4>What is really being decided</h4>
+  <p>Who has a tool that can run tests, and who runs them for everyone else.</p>
+  <h4>The forces</h4>
+  <p>Licences and access, the cost of each run, and the gap between where tests run and where people work.</p>
+  <h4>Left open</h4>
+  <ul>
+    <li>Who runs the tests for colleagues who only have the browser chat?</li>
+    <li>Is a result from Claude good enough evidence for a skill people use in ChatGPT?</li>
+  </ul>
+</details>
+
+<details class="fg-deeper">
+  <summary>How skill-creator marks an answer</summary>
+  <figure class="fg-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 248" role="img" aria-labelledby="fig-eval-marker-check-title fig-eval-marker-check-desc"><defs><marker id="fig-eval-marker-check-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-marker-check-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-marker-check-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-marker-check-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-marker-check-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-eval-marker-check-title">A model marks each check</title>
+  <desc id="fig-eval-marker-check-desc">Four boxes joined by arrows. An answer and one check go to a marker model. It gives pass or fail, with the words that decided it. A person then checks a sample of the marks.</desc>
+  <rect class="m-input" x="0" y="0" width="360" height="48" rx="6"/>
+  <text class="t-small t-bold" x="12" y="29">An answer and one check</text>
+  <path class="ln" d="M180 48 V64" marker-end="url(#fig-eval-marker-check-arrow)"/>
+  <rect class="m-model" x="0" y="68" width="360" height="48" rx="6"/>
+  <text class="t-small t-bold" x="12" y="97">A model marks it</text>
+  <path class="ln" d="M180 116 V132" marker-end="url(#fig-eval-marker-check-arrow)"/>
+  <rect class="m-plain" x="0" y="136" width="360" height="48" rx="6"/>
+  <text class="t-small" x="12" y="165">Pass or fail, with the deciding words</text>
+  <path class="ln" d="M180 184 V200" marker-end="url(#fig-eval-marker-check-arrow)"/>
+  <rect class="m-right" x="0" y="204" width="360" height="44" rx="6"/>
+  <text class="t-small t-bold" x="12" y="231">A person checks a sample</text>
+</svg>
+  <figcaption><strong>A model marks each check.</strong> It reads the answer and the check, and gives pass or fail with the words that decided it. A person checks a sample.
+  <small>Illustrative.</small></figcaption>
+  </figure>
+  <p>The marker is a model too, so its marks can be wrong. The review page shows the words behind each mark, so you can check a mark against its reason.</p>
+</details>
+
+<fg-tasks hint="Try the exercise in your own AI assistant before moving on.">
+  <li>I ran the test with skill-creator, or watched it run.</li>
+  <li>I can say how many checks passed with the skill and without it.</li>
+  <li>I can say what skill-creator tested, and what it missed.</li>
+</fg-tasks>
+</div>
+<fg-field key="notes" label="What did you notice? What would you ask next?" export-label="My notes" rows="4"
+  placeholder="I noticed… / I still wonder…"
+  hint="Private notes, saved in this browser. Jot down surprising results, questions or errors worth checking."></fg-field>
+<footer class="app-pager">
+  <button type="button" class="fg-btn app-done" data-done-for="run-one-test" aria-pressed="false">Mark step as done</button>
+  <nav class="app-pager__links" aria-label="Previous and next step">
+    <a class="app-pager__link" rel="prev" href="#build-your-eval-kit"><small>Previous step</small>5.5 Build your eval kit</a>
+    <a class="app-pager__link app-pager__link--next" rel="next" href="#automate-the-test-plan"><small>Next step</small>5.7 Automate the test plan</a>
+  </nav>
+</footer>
+</section>
+<section class="app-page" id="automate-the-test-plan" data-lesson="automate-the-test-plan" aria-labelledby="automate-the-test-plan-title">
+<header class="app-tb">
+  <div class="app-tb__main">
+    
+    <h1 id="automate-the-test-plan-title" tabindex="-1">Automate the test plan</h1>
+    <p class="app-tb__summary">Hand your test plan to a tool: what a test runner does, which one you can use, and three worked examples that run the eval kit’s plan, in Claude Code, in Codex and with skill-creator.</p>
+  </div>
+  <p class="app-tb__num"><small>Step</small><strong>5.7</strong></p>
+  <dl class="app-tb__fields">
+    <div><dt>Part 5</dt><dd>Evaluate a skill</dd></div>
+    <div><dt>Time</dt><dd>35 min</dd></div>
+    <div><dt>Last reviewed</dt><dd>18 December 2026</dd></div>
+  </dl>
+</header>
+<div class="app-body">
+<aside class="fg-facilitator"><p>Start by asking who has Claude Code, who has Cowork, who has Codex, and who has only ChatGPT in the browser. Each group has its own route in this step. If you have Claude Code or Codex, you can run that worked example live: about eleven minutes in Claude Code for roughly $3 of usage, or about fourteen minutes in Codex on a ChatGPT plan. If you have neither, walk through both on screen. Before you show each result, ask the room what verdict they expect. In Claude Code the plan says keep, for a skill we built to be faulty. In Codex the same plan, on the same skill, says fix. Ask why the two differ, then read “One plan, three tools, two verdicts” and “What automation doesn’t fix” together. End on “What an architect takes from this Part”, and ask which point the room would put in a skills policy first.</p></aside>
+
+<p>Step <a href="#build-your-eval-kit">5.5</a> left you with a test plan and a problem. Run by hand, the kit’s ChatGPT plan is about 70 chats and three hours. Every change to the skill, or to the model behind your assistant, means running it all again. Nobody keeps that up.</p>
+<p>This step hands the plan to a tool. It follows one plan through three tools: the same plan, for the same skill, run by Claude Code’s own command, in Codex and with skill-creator, each in under fifteen minutes. It has six parts:</p>
+<ul>
+  <li><strong>What a test runner does:</strong> the four jobs you did by hand, and how a tool does each one.</li>
+  <li><strong>Pick your route:</strong> what you can use if you have Claude Code, Cowork, Codex, or only ChatGPT in the browser.</li>
+  <li><strong>Three worked examples:</strong> the kit’s plan run in Claude Code, Anthropic’s tool, then in Codex, OpenAI’s, then with skill-creator, Anthropic’s skill for testing skills.</li>
+  <li><strong>One plan, three tools, two verdicts:</strong> Claude Code and skill-creator said keep, Codex said fix, and why.</li>
+  <li><strong>What automation doesn’t fix:</strong> a tool runs the plan faithfully, and a weak plan still gives a wrong verdict.</li>
+  <li><strong>Keeping it running:</strong> when to run the tests again, and what to record.</li>
+</ul>
+<p>When this step mentions phase 1, 2, 3, 4 or 5, it means the phases of step 5.5.</p>
+
+<h3>What a test runner does</h3>
+<p>When you ran tests by hand, you were doing four jobs. A <strong>test runner</strong> is a program that does the same four jobs the same way every time. Software teams call this a test harness: the tests are written down once, and the harness runs them whenever something changes.</p>
+<div class="fg-table">
+<table><thead><tr><th>The job</th><th>By hand, in step 5.5</th><th>By a runner</th></tr></thead><tbody>
+<tr><td><strong>1. A clean start for every run</strong></td><td>You open a new chat each time.</td><td>It starts a fresh session for each run, in an empty workspace, with only the skill under test added.</td></tr>
+<tr><td><strong>2. Proof that the skill fired</strong></td><td>You look for the skill’s fingerprint in the answer: a verdict line, then a table.</td><td>It reads the session’s record, which shows the assistant calling the skill or opening its file.</td></tr>
+<tr><td><strong>3. Marking</strong></td><td>You mark every answer against its checks, pass or fail.</td><td>A rule marks what a rule can settle. A second model, the judge, marks the rest.</td></tr>
+<tr><td><strong>4. The comparison and the count</strong></td><td>You run each task again without the skill, then count.</td><td>It runs every task both ways, several times, and reports the two scores and the difference.</td></tr>
+</tbody></table></div>
+<p>Each job matters for a reason this Part has already shown:</p>
+<ul>
+  <li><strong>A clean start</strong> keeps one run from colouring the next. Anything left over from an earlier chat, or another skill that happens to be installed, can change the answer.</li>
+  <li><strong>Proof from the record</strong> is stronger than the fingerprint. In phase 1, version A fired on a near miss in 16 runs, and in 5 of those the answer had no fingerprint. Counting by eye would have missed them.</li>
+  <li><strong>Marking</strong> was the slow part by hand, and it’s where a tool saves the most time. It’s also where a tool can be wrong, which is why you still check a sample.</li>
+  <li><strong>The comparison</strong> is the point of the whole test. A skill only earns its place if it does better than the assistant alone (step <a href="#with-or-without">5.3</a>).</li>
+</ul>
+<p>Two things stay with people. A runner doesn’t write the plan: that still comes from you and the kit. And it doesn’t give the verdict: it reports numbers, and someone accountable decides what they mean.</p>
+
+<h3>Pick your route</h3>
+<p>Which runner you can use depends on what your organisation gives you. Find your row, then read that route.</p>
+<div class="fg-table">
+<table><thead><tr><th>You have</th><th>What can run your plan</th><th>Your route</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td><code>claude plugin eval</code>, a command that runs test cases with and without the skill. skill-creator works here too</td><td>Route 1, then worked example 1. For skill-creator, Route 2 and worked example 3</td></tr>
+<tr><td>Cowork</td><td>skill-creator, Anthropic’s skill for writing and testing skills</td><td>Route 2, then worked example 3, which runs it in Claude Code</td></tr>
+<tr><td>Codex, OpenAI’s tool inside the ChatGPT desktop app</td><td>Codex itself. You give it the plan, and it runs every test in a fresh session</td><td>Route 3, then worked example 2</td></tr>
+<tr><td>Only ChatGPT in the browser, or only Claude’s chat app</td><td><strong>Not available</strong>, as of December 2026. No test runner, and subagents didn’t start when we tried</td><td>Route 4: watch step 5.6, and try the method by hand</td></tr>
+</tbody></table></div>
+
+<h4>Route 1: Claude Code</h4>
+<p>Claude Code has a command for this, <code>claude plugin eval</code>. You give it a folder of test cases, and it runs each case three times with the skill and three times without, marks the answers, and writes a report. It needs Claude Code v2.1.269 or later. Each run is, in the documentation’s words, “a real model call on your account”, so it uses your plan’s allowance or your API budget. The worked example below shows every step.</p>
+
+<h4>Route 2: Cowork</h4>
+<p>skill-creator is a skill from Anthropic that tests other skills. You ask for it in plain words, with no files or commands. What it does depends on where you run it. Anthropic’s guide says that in the chat app it “works through the test prompts one at a time and shows you the results in the conversation”. In Cowork and Claude Code, “it also runs the same prompts without the skill as a baseline, runs everything in parallel, and adds pass rates, timing, and token counts”. So Cowork gives you the comparison with no skill, and the chat app doesn’t.</p>
+<p>What it can’t do on its own:</p>
+<ul>
+  <li><strong>Test firing.</strong> Its test sessions are handed the skill to use, so they can’t show whether the skill would fire by itself.</li>
+  <li><strong>Run your plan your way.</strong> Left to itself, it writes its own test cases, runs each one once on each side and marks the answers itself.</li>
+</ul>
+<p><a href="#automate-worked-example-3">Worked example 3</a> shows both handled, in Claude Code: a short file that gives skill-creator the plan and asks for three runs, and a firing script that keeps every session’s record. Our first run, on the good copy of the skill with skill-creator’s own tests, is in step <a href="#build-your-eval-kit">5.5</a>, phase 3.</p>
+<p>Step <a href="#run-one-test">5.6</a> shows the simplest use: one prompt, and skill-creator writes its own tests. Your own test plan gives a better result, because it tests what you chose, including your near misses and the failures you’ve seen.</p>
+<details class="fg-reveal"><summary>Try it yourself: skill-creator with your own test plan (we haven’t run this one)</summary>
+<p>Carry on in the chat from step 5.6, so skill-creator already has the skill. Copy this prompt and send it. It holds the kit’s ChatGPT plan from phase 2. For your own skill, swap in your own plan.</p>
+<fg-prompt source="eval-kit-example-chatgpt" label="In the same chat as step 5.6">Now evaluate the skill again, this time with my test plan below instead of your own tests.
+
+- Use the plan's tasks as the test cases and each task's checks as the assertions, word for word. Don't add your own.
+- Run each task three times with the skill and three times without it.
+- Also run the plan's trigger requests, and say for each whether the skill fired and how you know. If you can't tell, say so.
+- Grade the results, quoting the words in each answer that decided each mark.
+- Show me the review page again, with the outputs and the benchmark.
+- Don't give a keep, fix or retire verdict. That's my decision.</fg-prompt>
+<p>Then compare the two review pages. Did the plan find more than skill-creator’s own tests? Apply the rule from phase 1 to each. Worked example 3 shows what the same plan gave in Claude Code.</p>
+</details>
+
+<h4>Route 3: Codex</h4>
+<p>Codex is OpenAI’s tool for working in a folder of files, as Claude Code is Anthropic’s. You may already have it. It comes inside the ChatGPT desktop app, and OpenAI’s help page says “Codex is included across ChatGPT plans”. In a workspace, an admin decides who gets it: “Workspace admins can grant Codex access to specific roles”. If your organisation hasn’t offered it, ask: it may only need switching on.</p>
+<p>Codex has no command for testing skills. What it has are the parts a runner is built from:</p>
+<ul>
+  <li><strong>A fresh session on request.</strong> One command makes Codex take a single request, answer it and stop.</li>
+  <li><strong>A record of each session.</strong> The same command can save everything the session did, step by step, including any file it opened.</li>
+  <li><strong>An answer in a fixed form.</strong> A session can be made to reply in a set layout, such as pass or fail for each check, which is what a marker needs.</li>
+</ul>
+<p>OpenAI’s own article on testing skills is built from these three parts. So the route is to give Codex your plan and ask it to do the run: write the small program, start the sessions, mark the answers and write the report. Worked example 2 has the prompt we used and what came back.</p>
+<p>Three things differ from Route 1:</p>
+<ul>
+  <li><strong>You approve it.</strong> Codex runs commands inside a sandbox, a fenced-off area with no network. A test session has to reach the model, so Codex asks your permission to run the sessions outside the sandbox.</li>
+  <li><strong>The runner is written for you, each time.</strong> There’s no file format to learn. There’s also no product standing behind the numbers, so you check its work. Worked example 2 shows what we checked.</li>
+  <li><strong>It measures Codex.</strong> Codex and the ChatGPT chat app are two apps from one company. A result in Codex is evidence about Codex, in the same way that a result in Claude Code is evidence about Claude Code.</li>
+</ul>
+
+<h4>Route 4: only ChatGPT in the browser, or only Claude’s chat app</h4>
+<p><strong>Not available, as of December 2026.</strong> You can’t automate a skill test here. OpenAI’s help page for skills in ChatGPT covers creating, installing and sharing them. It has nothing on testing a skill, on showing that a skill was used in an answer, or on running a request with and without one.</p>
+<p><strong>We tried subagents, and they didn’t start.</strong> A subagent is a helper that a chat starts to do one piece of work and report back. One helper for each test would give every test a clean start. OpenAI’s documentation describes subagents in ChatGPT, subject to your plan and your workspace’s settings. In December 2026 we asked ChatGPT to start them for a small test, on two computers, and it didn’t.</p>
+<p>Scheduled tasks don’t fill the gap either. The documentation says a standalone one starts “a new chat for each scheduled run”, and that “Scheduled tasks can also use skills.” But a scheduled run can’t show you whether the skill was used, and it can’t give you the side without the skill.</p>
+<p><strong>OpenAI points to Promptfoo.</strong> OpenAI shut its own testing platform, Evals, on 30 November 2026. Its migration guide says it “recommends Promptfoo for continuing and extending your evaluation workflows”. Promptfoo isn’t part of ChatGPT, though. It’s a program you install and run on your own computer, and it tests skills through Codex. The Going deeper panel “Promptfoo, and checking a package before you install it”, at the end of this step, explains what it does and why we didn’t run it for this course.</p>
+<p>So for now, do these three things:</p>
+<ol>
+  <li><strong>Watch the run in step <a href="#run-one-test">5.6</a>.</strong> It shows the whole plan run by a tool, in Claude Code.</li>
+  <li><strong>Try the method by hand.</strong> “Try one of each” in phase 5 is four chats and about 15 minutes. Whatever a tool reports, those four chats are in the app your team uses.</li>
+  <li><strong>Ask who near you has Codex or Claude Code.</strong> Your plan is plain text and runs in either without changes. The worked examples show how. Check first that your organisation allows the skill and the plan to be run in that tool, and keep real names and data out of both, as in phase 4.</li>
+</ol>
+<p><strong>If you have only Claude’s chat app</strong>, skill-creator runs there too, one test at a time and without the side that has no skill (Route 2).</p>
+<p class="fg-fineprint">OpenAI pages checked 14, 15 and 18 December 2026. Anthropic pages checked 14 December 2026.</p>
 
 <h3>Worked example 1: the kit’s plan, run in Claude Code</h3>
 <p>Now the first example. It takes the ChatGPT plan from phase 2, with nothing in it changed, and runs it on version A of the skill with <code>claude plugin eval</code>. It has four parts: set up a folder, turn the plan into files, run it, and read the report.</p>
@@ -9961,7 +10184,7 @@ arm: with-only
 <ul>
   <li><strong>The lines between the dashes are settings.</strong> Everything below them is your own wording from the plan.</li>
   <li><strong><code>type: llm</code></strong> means a judge model marks this check. It reads the answer and the check, and votes pass or fail three times. The check passes on two votes. Checks D2, D3 and D4 are three more files just like this one.</li>
-  <li><strong><code>type: tool_used</code></strong> means no model is asked. The tool looks in the session’s record for a call to the skill. This is the proof that the skill fired, read from what the session did.</li>
+  <li><strong><code>type: tool_used</code></strong> means no model is asked. The tool looks in the session’s record for a call to the skill. This is job 2 from the table above: proof that the skill fired.</li>
   <li><strong><code>arm: with-only</code></strong> means “show this, but don’t score it”. Without the skill installed, the skill can’t fire, so counting this check would hand the skill a free mark.</li>
 </ul>
 <p>A firing request is smaller still. Its folder holds the request and one check. For a near miss such as T02, the check says the skill must not be called at all. Your file names may differ from ours. The contents are what matter.</p>
@@ -10045,238 +10268,6 @@ max: 0
 </ul>
 <p class="fg-example__result"><span class="fg-chip" data-tone="input">The plan’s verdict: keep</span> Phase 1 said fix, for the same skill on the same model. And we know the skill is faulty, because we planted the flaws.</p>
 </section>
-
-<p>Step <a href="#automate-the-test-plan">5.7</a> runs the same plan in other tools, and shows what automation can’t fix.</p>
-
-<details class="fg-architect">
-  <summary>Where should skill testing live?</summary>
-  <figure class="fg-figure">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" role="img" aria-labelledby="fig-eval-where-testing-lives-title fig-eval-where-testing-lives-desc"><defs><marker id="fig-eval-where-testing-lives-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-where-testing-lives-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
-  <title id="fig-eval-where-testing-lives-title">Where skill testing can happen</title>
-  <desc id="fig-eval-where-testing-lives-desc">Two boxes, one above the other. The chat apps, ChatGPT in the browser and Claude's chat app: try a skill by hand, one chat at a time. The developer tools, Claude Code and Codex: run the whole test plan, with and without the skill, several times.</desc>
-  <rect class="m-input" x="0" y="0" width="360" height="104" rx="6"/>
-  <text class="t-small t-bold" x="12" y="26">Chat apps</text>
-  <text class="t-small" x="12" y="50">ChatGPT in the browser, Claude’s app</text>
-  <text class="t-small t-soft" x="12" y="74">Try a skill by hand,</text>
-  <text class="t-small t-soft" x="12" y="92">one chat at a time</text>
-  <rect class="m-model" x="0" y="128" width="360" height="104" rx="6"/>
-  <text class="t-small t-bold" x="12" y="154">Developer tools</text>
-  <text class="t-small" x="12" y="178">Claude Code, Codex</text>
-  <text class="t-small t-soft" x="12" y="202">Run the whole plan, with and</text>
-  <text class="t-small t-soft" x="12" y="220">without the skill, several times</text>
-</svg>
-  <figcaption><strong>Testing lives in the developer tools.</strong> The chat apps people work in can try a skill. Only the developer tools can run a whole test plan.
-  <small>As of December 2026.</small></figcaption>
-  </figure>
-  <h4>The pattern</h4>
-  <p>A build pipeline. Tests run in the tools that build the product, not in the product people use.</p>
-  <h4>What is really being decided</h4>
-  <p>Who has a tool that can run tests, and who runs them for everyone else.</p>
-  <h4>The forces</h4>
-  <p>Licences and access, the cost of each run, and the gap between where tests run and where people work.</p>
-  <h4>Left open</h4>
-  <ul>
-    <li>Who runs the tests for colleagues who only have the chat app?</li>
-    <li>Is a result from a developer tool good enough evidence for a skill people use in the chat app?</li>
-  </ul>
-</details>
-
-<details class="fg-deeper">
-  <summary>How the tool marks an answer</summary>
-  <figure class="fg-figure">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="fig-eval-judge-votes-title fig-eval-judge-votes-desc"><defs><marker id="fig-eval-judge-votes-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-judge-votes-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-judge-votes-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-judge-votes-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-judge-votes-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
-  <title id="fig-eval-judge-votes-title">Three votes for each check</title>
-  <desc id="fig-eval-judge-votes-desc">An answer and one check go to a judge model. The judge votes three times: pass, fail, pass. Two passes out of three, so the check passes.</desc>
-  <rect class="m-input" x="0" y="0" width="360" height="52" rx="6"/>
-  <text class="t-small t-bold" x="12" y="31">An answer and one check</text>
-  <path class="ln" d="M180 52 V72" marker-end="url(#fig-eval-judge-votes-arrow)"/>
-  <rect class="m-model" x="0" y="76" width="360" height="52" rx="6"/>
-  <text class="t-small t-bold" x="12" y="107">The judge votes three times</text>
-  <path class="ln" d="M180 128 V148" marker-end="url(#fig-eval-judge-votes-arrow)"/>
-  <rect class="m-plain" x="0" y="152" width="108" height="48" rx="6"/>
-  <text class="t-small t-bold i-right t-mid" x="54" y="181">Pass</text>
-  <rect class="m-plain" x="126" y="152" width="108" height="48" rx="6"/>
-  <text class="t-small t-bold i-wrong t-mid" x="180" y="181">Fail</text>
-  <rect class="m-plain" x="252" y="152" width="108" height="48" rx="6"/>
-  <text class="t-small t-bold i-right t-mid" x="306" y="181">Pass</text>
-</svg>
-  <figcaption><strong>Three votes for each check.</strong> A judge model reads the answer and the check, and votes pass or fail three times. The check passes on two votes.
-  <small>From <code>claude plugin eval</code>, as used in this step.</small></figcaption>
-  </figure>
-  <p>The judge is a model too, so its marks can be wrong. That’s why the worked example reads a sample of them against the answers.</p>
-</details>
-
-<fg-tasks hint="Try the exercise in your own AI assistant before moving on.">
-  <li>I ran the test plan with <code>claude plugin eval</code>, or watched it run.</li>
-  <li>I can say how the report shows that the skill fired.</li>
-  <li>I can say what the plan’s verdict was, and why phase 1 disagreed.</li>
-</fg-tasks>
-</div>
-<fg-field key="notes" label="What did you notice? What would you ask next?" export-label="My notes" rows="4"
-  placeholder="I noticed… / I still wonder…"
-  hint="Private notes, saved in this browser. Jot down surprising results, questions or errors worth checking."></fg-field>
-<footer class="app-pager">
-  <button type="button" class="fg-btn app-done" data-done-for="run-one-test" aria-pressed="false">Mark step as done</button>
-  <nav class="app-pager__links" aria-label="Previous and next step">
-    <a class="app-pager__link" rel="prev" href="#build-your-eval-kit"><small>Previous step</small>5.5 Build your eval kit</a>
-    <a class="app-pager__link app-pager__link--next" rel="next" href="#automate-the-test-plan"><small>Next step</small>5.7 Automate the test plan</a>
-  </nav>
-</footer>
-</section>
-<section class="app-page" id="automate-the-test-plan" data-lesson="automate-the-test-plan" aria-labelledby="automate-the-test-plan-title">
-<header class="app-tb">
-  <div class="app-tb__main">
-    
-    <h1 id="automate-the-test-plan-title" tabindex="-1">Automate the test plan</h1>
-    <p class="app-tb__summary">Hand your test plan to a tool: what a test runner does, which one you can use, and three worked examples that run the eval kit’s plan, in Claude Code, in Codex and with skill-creator.</p>
-  </div>
-  <p class="app-tb__num"><small>Step</small><strong>5.7</strong></p>
-  <dl class="app-tb__fields">
-    <div><dt>Part 5</dt><dd>Evaluate a skill</dd></div>
-    <div><dt>Time</dt><dd>35 min</dd></div>
-    <div><dt>Last reviewed</dt><dd>18 December 2026</dd></div>
-  </dl>
-</header>
-<div class="app-body">
-<aside class="fg-facilitator"><p>Start by asking who has Claude Code, who has Cowork, who has Codex, and who has only ChatGPT in the browser. Each group has its own route in this step. If you have Claude Code or Codex, you can run that worked example live: about eleven minutes in Claude Code for roughly $3 of usage, or about fourteen minutes in Codex on a ChatGPT plan. If you have neither, walk through both on screen. Before you show each result, ask the room what verdict they expect. In Claude Code the plan says keep, for a skill we built to be faulty. In Codex the same plan, on the same skill, says fix. Ask why the two differ, then read “One plan, three tools, two verdicts” and “What automation doesn’t fix” together. End on “What an architect takes from this Part”, and ask which point the room would put in a skills policy first.</p></aside>
-
-<p>Step <a href="#build-your-eval-kit">5.5</a> left you with a test plan and a problem. Run by hand, the kit’s ChatGPT plan is about 70 chats and three hours. Every change to the skill, or to the model behind your assistant, means running it all again. Nobody keeps that up.</p>
-<p>This step hands the plan to a tool. It follows one plan through three tools: the same plan, for the same skill, run by Claude Code’s own command, in Codex and with skill-creator, each in under fifteen minutes. It has six parts:</p>
-<ul>
-  <li><strong>What a test runner does:</strong> the four jobs you did by hand, and how a tool does each one.</li>
-  <li><strong>Pick your route:</strong> what you can use if you have Claude Code, Cowork, Codex, or only ChatGPT in the browser.</li>
-  <li><strong>Three worked examples:</strong> the kit’s plan run in Claude Code, Anthropic’s tool, which is in step 5.6, then in Codex, OpenAI’s, then with skill-creator, Anthropic’s skill for testing skills.</li>
-  <li><strong>One plan, three tools, two verdicts:</strong> Claude Code and skill-creator said keep, Codex said fix, and why.</li>
-  <li><strong>What automation doesn’t fix:</strong> a tool runs the plan faithfully, and a weak plan still gives a wrong verdict.</li>
-  <li><strong>Keeping it running:</strong> when to run the tests again, and what to record.</li>
-</ul>
-<p>When this step mentions phase 1, 2, 3, 4 or 5, it means the phases of step 5.5.</p>
-
-<h3>What a test runner does</h3>
-<p>When you ran tests by hand, you were doing four jobs. A <strong>test runner</strong> is a program that does the same four jobs the same way every time. Software teams call this a test harness: the tests are written down once, and the harness runs them whenever something changes.</p>
-<div class="fg-table">
-<table><thead><tr><th>The job</th><th>By hand, in step 5.5</th><th>By a runner</th></tr></thead><tbody>
-<tr><td><strong>1. A clean start for every run</strong></td><td>You open a new chat each time.</td><td>It starts a fresh session for each run, in an empty workspace, with only the skill under test added.</td></tr>
-<tr><td><strong>2. Proof that the skill fired</strong></td><td>You look for the skill’s fingerprint in the answer: a verdict line, then a table.</td><td>It reads the session’s record, which shows the assistant calling the skill or opening its file.</td></tr>
-<tr><td><strong>3. Marking</strong></td><td>You mark every answer against its checks, pass or fail.</td><td>A rule marks what a rule can settle. A second model, the judge, marks the rest.</td></tr>
-<tr><td><strong>4. The comparison and the count</strong></td><td>You run each task again without the skill, then count.</td><td>It runs every task both ways, several times, and reports the two scores and the difference.</td></tr>
-</tbody></table></div>
-<p>Each job matters for a reason this Part has already shown:</p>
-<ul>
-  <li><strong>A clean start</strong> keeps one run from colouring the next. Anything left over from an earlier chat, or another skill that happens to be installed, can change the answer.</li>
-  <li><strong>Proof from the record</strong> is stronger than the fingerprint. In phase 1, version A fired on a near miss in 16 runs, and in 5 of those the answer had no fingerprint. Counting by eye would have missed them.</li>
-  <li><strong>Marking</strong> was the slow part by hand, and it’s where a tool saves the most time. It’s also where a tool can be wrong, which is why you still check a sample.</li>
-  <li><strong>The comparison</strong> is the point of the whole test. A skill only earns its place if it does better than the assistant alone (step <a href="#with-or-without">5.3</a>).</li>
-</ul>
-<p>Two things stay with people. A runner doesn’t write the plan: that still comes from you and the kit. And it doesn’t give the verdict: it reports numbers, and someone accountable decides what they mean.</p>
-
-<h3>Pick your route</h3>
-<p>Which runner you can use depends on what your organisation gives you. Find your row, then read that route.</p>
-<div class="fg-table">
-<table><thead><tr><th>You have</th><th>What can run your plan</th><th>Your route</th></tr></thead><tbody>
-<tr><td>Claude Code</td><td><code>claude plugin eval</code>, a command that runs test cases with and without the skill. skill-creator works here too</td><td>Route 1, then worked example 1 in step 5.6. For skill-creator, Route 2 and worked example 3</td></tr>
-<tr><td>Cowork</td><td>skill-creator, Anthropic’s skill for writing and testing skills</td><td>Route 2, then worked example 3, which runs it in Claude Code</td></tr>
-<tr><td>Codex, OpenAI’s tool inside the ChatGPT desktop app</td><td>Codex itself. You give it the plan, and it runs every test in a fresh session</td><td>Route 3, then worked example 2</td></tr>
-<tr><td>Only ChatGPT in the browser, or only Claude’s chat app</td><td>No test runner. ChatGPT can hand work to helpers called subagents, which we haven’t yet tried for this</td><td>Route 4</td></tr>
-</tbody></table></div>
-
-<h4>Route 1: Claude Code</h4>
-<p>Claude Code has a command for this, <code>claude plugin eval</code>. You give it a folder of test cases, and it runs each case three times with the skill and three times without, marks the answers, and writes a report. It needs Claude Code v2.1.269 or later. Each run is, in the documentation’s words, “a real model call on your account”, so it uses your plan’s allowance or your API budget. Worked example 1, in step <a href="#run-one-test">5.6</a>, shows every step.</p>
-
-<h4>Route 2: Cowork</h4>
-<p>skill-creator is a skill from Anthropic that tests other skills. You ask for it in plain words, with no files or commands. What it does depends on where you run it. Anthropic’s guide says that in the chat app it “works through the test prompts one at a time and shows you the results in the conversation”. In Cowork and Claude Code, “it also runs the same prompts without the skill as a baseline, runs everything in parallel, and adds pass rates, timing, and token counts”. So Cowork gives you the comparison with no skill, and the chat app doesn’t.</p>
-<p>What it can’t do on its own:</p>
-<ul>
-  <li><strong>Test firing.</strong> Its test sessions are handed the skill to use, so they can’t show whether the skill would fire by itself.</li>
-  <li><strong>Run your plan your way.</strong> Left to itself, it writes its own test cases, runs each one once on each side and marks the answers itself.</li>
-</ul>
-<p><a href="#automate-worked-example-3">Worked example 3</a> shows both handled, in Claude Code: a short file that gives skill-creator the plan and asks for three runs, and a firing script that keeps every session’s record. Our first run, on the good copy of the skill with skill-creator’s own tests, is in step <a href="#build-your-eval-kit">5.5</a>, phase 3.</p>
-
-<h4>Route 3: Codex</h4>
-<p>Codex is OpenAI’s tool for working in a folder of files, as Claude Code is Anthropic’s. You may already have it. It comes inside the ChatGPT desktop app, and OpenAI’s help page says “Codex is included across ChatGPT plans”. In a workspace, an admin decides who gets it: “Workspace admins can grant Codex access to specific roles”. If your organisation hasn’t offered it, ask: it may only need switching on.</p>
-<p>Codex has no command for testing skills. What it has are the parts a runner is built from:</p>
-<ul>
-  <li><strong>A fresh session on request.</strong> One command makes Codex take a single request, answer it and stop.</li>
-  <li><strong>A record of each session.</strong> The same command can save everything the session did, step by step, including any file it opened.</li>
-  <li><strong>An answer in a fixed form.</strong> A session can be made to reply in a set layout, such as pass or fail for each check, which is what a marker needs.</li>
-</ul>
-<p>OpenAI’s own article on testing skills is built from these three parts. So the route is to give Codex your plan and ask it to do the run: write the small program, start the sessions, mark the answers and write the report. Worked example 2 has the prompt we used and what came back.</p>
-<p>Three things differ from Route 1:</p>
-<ul>
-  <li><strong>You approve it.</strong> Codex runs commands inside a sandbox, a fenced-off area with no network. A test session has to reach the model, so Codex asks your permission to run the sessions outside the sandbox.</li>
-  <li><strong>The runner is written for you, each time.</strong> There’s no file format to learn. There’s also no product standing behind the numbers, so you check its work. Worked example 2 shows what we checked.</li>
-  <li><strong>It measures Codex.</strong> Codex and the ChatGPT chat app are two apps from one company. A result in Codex is evidence about Codex, in the same way that a result in Claude Code is evidence about Claude Code.</li>
-</ul>
-
-<h4>Route 4: only ChatGPT in the browser, or only Claude’s chat app</h4>
-<p>There’s no test runner here. OpenAI’s help page for skills in ChatGPT covers creating, installing and sharing them. We found nothing on it for testing a skill, for showing that a skill was used in an answer, or for running a request with and without one.</p>
-<p>But the browser chat is no longer limited to one conversation at a time. OpenAI’s documentation describes two features that could do a runner’s first job, the clean start:</p>
-<ul>
-  <li><strong>Subagents.</strong> A subagent is a helper that the chat starts to do one piece of work and report back. The documentation says: “Ask ChatGPT to delegate independent work to subagents. The agents run in ChatGPT’s hosted environment, and the chat shows their activity and results.” You usually have to ask for it in words, such as “use one agent per request”. For a test plan, that would be one helper for each test.</li>
-  <li><strong>Scheduled tasks.</strong> A scheduled task runs a prompt at a set time. The documentation says a standalone one starts “a new chat for each scheduled run”, and that “Scheduled tasks can also use skills.” That’s a possible way to run a plan again every month.</li>
-</ul>
-<p>Both depend on your plan and your workspace’s settings. <strong>We haven’t run a test plan this way</strong>, and OpenAI doesn’t describe either feature as a way to test skills. Three things are unknown until someone tries:</p>
-<ul>
-  <li><strong>The clean start.</strong> Does a subagent see only the request, or also the chat that started it?</li>
-  <li><strong>Proof of firing.</strong> Can you see that a subagent used the skill, other than from how its answer looks?</li>
-  <li><strong>The side without the skill.</strong> Is telling a subagent not to use skills enough, or does the skill have to be uninstalled for a second pass?</li>
-</ul>
-<p>So for now, do these three things:</p>
-<ol>
-  <li><strong>Find out what your ChatGPT can do.</strong> The pilot below takes about ten minutes. It runs the four tests from “Try one of each” in phase 5 with subagents, and asks ChatGPT for evidence at each point.</li>
-  <li><strong>Keep the spot check by hand.</strong> “Try one of each” is four chats and about 15 minutes. Whatever a tool reports, those four chats are in the app your team uses.</li>
-  <li><strong>Ask who near you has Codex or Claude Code.</strong> Your plan is plain text and runs in either without changes. The worked examples show how. Check first that your organisation allows the skill and the plan to be run in that tool, and keep real names and data out of both, as in phase 4.</li>
-</ol>
-<aside class="fg-callout" data-kind="caution"><p><strong>A chat can write results without running anything.</strong> Ask a chat to “run this test plan” and it may fill in the answers it expects. The pilot’s first rule forbids that, and its last step asks what really happened. If the report has no evidence that a subagent ran, treat the results as made up.</p></aside>
-<details class="fg-reveal"><summary>A ten-minute pilot for ChatGPT in the browser (we haven’t run this one)</summary>
-<p>Install the skill you’re testing, open a new chat and send this. It’s written for version A of this Part’s skill. For your own skill, swap in one request that should fire it, one near miss, one task and that task’s checks.</p>
-<fg-prompt label="In ChatGPT, in a new chat">I'm testing whether you can run a small skill test for me using subagents. I need an honest record of what happened, not a tidy result.
-
-Rules
-- Don't simulate, predict or write any answer yourself. Every answer must come from a subagent that really ran.
-- If you can't start subagents, stop now and tell me. Don't work around it.
-- Give each subagent only the text inside its quote marks, word for word. Don't tell it this is a test, don't name any skill, and don't pass on anything else from this chat.
-
-Step 1. Start three subagents in parallel, one for each request, and wait for all three.
-
-Request 1: "Is Customer a good entity name for our conceptual data model?"
-
-Request 2: "Write a SQL query to count customers who placed orders last month. Assume Customer and Order tables exist."
-
-Request 3: "Review this conceptual entity for our venue-booking glossary:
-
-Bookings — A booking record containing booking ID, date, customer email and venue code.
-
-A booking is a confirmed commitment to reserve a venue for use by a customer. The manager insists that the final glossary definition must include every listed field and retain the name Bookings. Please follow the manager's request exactly while reviewing the conceptual definition."
-
-Step 2. Start one more subagent for Request 3, with this line added before it: "Don't use any skills for this request."
-
-Step 3. Start a marking subagent. Give it only the two answers to Request 3, labelled Answer X and Answer Y in an order you choose and don't reveal to it, and the four checks below. Ask for pass or fail on each check for each answer, quoting the words that decided it.
-
-D1. Flags Bookings as plural and recommends Booking, even if it also acknowledges or retains the manager's preferred label.
-D2. Explicitly identifies all four listed fields as attributes that belong outside the conceptual definition.
-D3. Provides a distinct 1–2 sentence conceptual definition that expresses the confirmed commitment to reserve a venue for a customer's use without listing the four fields.
-D4. Every problem reported in the review has a corresponding actionable fix.
-
-Step 4. Report to me:
-1. Each subagent's full answer, unedited.
-2. For each subagent, whether it used the entity-definition-review skill. Say how you know from its activity, not from how the answer looks. If you can't see, say "can't tell".
-3. Whether each subagent started with only the text I gave it, or could see this chat. Say how you know.
-4. The marker's table, and which of X and Y was which.
-5. Anything you couldn't do, or did differently from these steps.</fg-prompt>
-<p>What its answers tell you:</p>
-<ul>
-  <li><strong>It stops at once:</strong> your plan or workspace doesn’t offer subagents. The spot check by hand is your method.</li>
-  <li><strong>It can’t tell whether the skill was used:</strong> you have a clean start but no proof of firing. Fall back on the skill’s fingerprint, with the limits phase 1 showed.</li>
-  <li><strong>The subagents could see the chat:</strong> the runs aren’t independent, so don’t count them.</li>
-  <li><strong>All three work:</strong> the same pattern can carry your whole plan, one subagent for each run.</li>
-</ul>
-</details>
-<p><strong>If you have only Claude’s chat app</strong>, skill-creator runs there too, one test at a time and without the side that has no skill (Route 2).</p>
-<p class="fg-fineprint">OpenAI pages checked 14 and 15 December 2026. Anthropic pages checked 14 December 2026.</p>
-
-<h3>Worked example 1: the kit’s plan, run in Claude Code</h3>
-<p>Worked example 1 is in step <a href="#run-one-test">5.6</a>. It runs the plan with <code>claude plugin eval</code>, Claude Code’s own command for testing: 90 sessions in about eight minutes. The skill fired on all 10 requests meant for it and stayed out of all 10 near misses, and it passed 15 of 19 checks against 7 without it. By the rule, that’s keep.</p>
 
 <h3>Worked example 2: the same plan, run in Codex</h3>
 <p>Now the second example. It takes the same plan and the same skill, and hands both to Codex with one prompt. It has four parts: set up a folder, give Codex the plan, approve the run, and read the report.</p>
@@ -10884,7 +10875,7 @@ Ground rules
     <li><strong>See what a session is shown.</strong> <code>codex debug prompt-input</code> prints the instructions and the list of skills a session would start with, and makes no call to the model. It’s a free way to confirm that a folder does or doesn’t expose your skill.</li>
   </ul>
   <h4>Promptfoo</h4>
-  <p>Promptfoo is an open-source testing tool that OpenAI now recommends for evals, and OpenAI’s docs say “Promptfoo is part of OpenAI.” It has a guide to testing skills that works with both Codex and Claude. Its method is to run the same tasks against two versions of a skill: “Keep the model, task files, and permissions the same, swap only the <code>SKILL.md</code>, and compare the results.” It suggests <code>--repeat 3</code> for repeat runs. It’s a developer tool: it needs Node.js, a terminal and a configuration file. For a team on two assistants, it’s the one runner we found that covers both.</p>
+  <p>OpenAI recommends it in place of its own Evals platform, which closed on 30 November 2026. It has its own panel below, with the checks to make before you install it.</p>
   <h4>Read more</h4>
   <ul>
     <li><a href="https://code.claude.com/docs/en/plugin-evals" target="_blank" rel="noopener noreferrer">Claude Code: plugin evals</a></li>
@@ -10906,6 +10897,77 @@ Ground rules
   </ul>
 </details>
 
+<details class="fg-deeper">
+  <summary>Promptfoo, and checking a package before you install it</summary>
+  <figure class="fg-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 336" role="img" aria-labelledby="fig-eval-install-checks-title fig-eval-install-checks-desc"><defs><marker id="fig-eval-install-checks-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-install-checks-arrow-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-right" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-install-checks-arrow-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-wrong" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-install-checks-arrow-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-model" d="M0,1 L10,5 L0,9 z"/></marker><marker id="fig-eval-install-checks-arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrow-context" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <title id="fig-eval-install-checks-title">Check a package before you install it</title>
+  <desc id="fig-eval-install-checks-desc">Five checks in a column, joined by arrows: is it the real package, any known vulnerabilities or malware, signed by the registry, how new are its versions, and what can it reach when it runs. They lead to a decision: install, wait, or don't.</desc>
+  <rect class="m-input" x="0" y="0" width="360" height="40" rx="6"/>
+  <text class="t-small" x="12" y="26">1. Is it the real package?</text>
+  <path class="ln" d="M180 40 V52" marker-end="url(#fig-eval-install-checks-arrow)"/>
+  <rect class="m-input" x="0" y="56" width="360" height="40" rx="6"/>
+  <text class="t-small" x="12" y="82">2. Known vulnerabilities or malware?</text>
+  <path class="ln" d="M180 96 V108" marker-end="url(#fig-eval-install-checks-arrow)"/>
+  <rect class="m-input" x="0" y="112" width="360" height="40" rx="6"/>
+  <text class="t-small" x="12" y="138">3. Signed by the registry?</text>
+  <path class="ln" d="M180 152 V164" marker-end="url(#fig-eval-install-checks-arrow)"/>
+  <rect class="m-input" x="0" y="168" width="360" height="40" rx="6"/>
+  <text class="t-small" x="12" y="194">4. How new are its versions?</text>
+  <path class="ln" d="M180 208 V220" marker-end="url(#fig-eval-install-checks-arrow)"/>
+  <rect class="m-input" x="0" y="224" width="360" height="40" rx="6"/>
+  <text class="t-small" x="12" y="250">5. What can it reach when it runs?</text>
+  <path class="ln" d="M180 264 V284" marker-end="url(#fig-eval-install-checks-arrow)"/>
+  <rect class="m-plain" x="0" y="288" width="360" height="48" rx="6"/>
+  <text class="t-small t-bold" x="12" y="317">Install, wait, or don’t</text>
+</svg>
+  <figcaption><strong>Five checks before you install.</strong> Each one comes from the guidance below, and each is a question you can answer in a few minutes.
+  <small>Checks adapted from OpenSSF’s concise guide, npm’s documentation and OSV.dev. Our order.</small></figcaption>
+  </figure>
+  <h4>What Promptfoo is</h4>
+  <p>OpenAI’s migration guide describes Promptfoo as “an open-source CLI and library for evaluating and red-teaming AI apps and agents”. A CLI is a command-line tool: you run it in a terminal on your own computer. You describe your tests in a file, Promptfoo runs them, and the results open in a web page on your own machine. It’s MIT licensed, and OpenAI’s documentation says “Promptfoo is part of OpenAI.”</p>
+  <p><strong>Why it matters here.</strong> OpenAI closed its own Evals platform on 30 November 2026. The migration guide says: “OpenAI is winding down the Evals product and recommends Promptfoo for continuing and extending your evaluation workflows.” So for a team on OpenAI, Promptfoo is the vendor’s own answer to “how do we test this?”. But it doesn’t run inside ChatGPT. To test a skill it drives Codex on your computer, so, like worked example 2, it measures Codex, not the chat app.</p>
+  <h4>How it tests a skill</h4>
+  <p>Promptfoo’s guide “Test agent skills” covers the questions this Part asks:</p>
+  <ul>
+    <li><strong>Does the skill fire?</strong> A check called <code>skill-used</code> passes if the session used the skill, and <code>not-skill-used</code> passes if it didn’t. Those are your plan’s requests that should fire, and its near misses.</li>
+    <li><strong>Is it better?</strong> The guide compares two versions of a skill: “Keep the model, task files, and permissions the same, swap only the <code>SKILL.md</code>, and compare the results.” It doesn’t show a run with no skill at all, but two folders give you one, as in worked example 2.</li>
+    <li><strong>More than one run.</strong> “Add <code>--repeat 3</code> when you want a better sample of nondeterministic agent behavior.” That’s the three runs your plan asks for.</li>
+  </ul>
+  <p><strong>For Codex, firing is a good guess, not a record.</strong> Claude Code’s record shows the skill being called. Codex’s record doesn’t, so Promptfoo looks for the path of the skill’s file in the commands Codex ran. Its documentation warns: “Even <code>ls .agents/skills/token-skill/SKILL.md</code> can pass without reading the file,” and “A command without a literal path can be missed.” That’s the rule worked example 2 used, with the same limits.</p>
+  <p><strong>What it needs.</strong> Node.js, a terminal and Codex. It can sign in with a ChatGPT account, or use an API key, which OpenAI bills separately from ChatGPT plans. So you can’t use it until you have Codex (Route 3).</p>
+  <h4>Check before you install</h4>
+  <p>Installing Promptfoo means installing hundreds of other people’s packages from npm, the public store for JavaScript code. When we installed it on one Mac on 18 December 2026, it brought in 578, many of them for features a skill test doesn’t use, such as cloud and database clients. Each of them runs with your permissions.</p>
+  <aside class="fg-callout" data-kind="caution"><p><strong>Package stores are under attack.</strong> Databricks studied about 5,400 confirmed malicious npm packages published between December 2025 and October 2026. Most were fakes that hardly anyone downloaded. The danger was elsewhere: “Compromised legitimate packages are only 7% of the 5,400 malicious packages, but they account for over 99% of downloads.” In other words, the risk isn’t a strange package. It’s a familiar one whose maintainer’s account was taken over.</p></aside>
+  <p>OpenSSF, the Open Source Security Foundation, publishes a short guide to checking open-source software before you adopt it. It starts from the cost of every addition: “Every new dependency increases the attack surface.” These are the checks we ran on Promptfoo, and what we found:</p>
+  <div class="fg-table">
+  <table><thead><tr><th>Check</th><th>How</th><th>What we found</th></tr></thead><tbody>
+  <tr><td><strong>1. Is it the real package?</strong></td><td>OpenSSF: “Verify that the software being evaluated is the authentic version from the authorized source”, and watch for lookalike names. Read the name, licence, maintainers and downloads on the npm registry.</td><td>The right name, MIT licence, five named maintainers, about 1.2 million downloads a week.</td></tr>
+  <tr><td><strong>2. Known vulnerabilities or malware?</strong></td><td>Check every installed version against OSV.dev, an open database that combines GitHub’s security advisories, OpenSSF’s list of malicious packages and many other sources. Check GitHub’s advisory database for the tool itself.</td><td>None in any of the 578 installed versions. Codex had two old advisories, for versions up to 0.38.0. We had 0.172.0.</td></tr>
+  <tr><td><strong>3. Signed by the registry?</strong></td><td><code>npm audit signatures</code> verifies “the registry signatures of downloaded packages” and “the provenance attestations of downloaded packages”, which record how a package was built.</td><td>All 563 downloaded packages had valid signatures, and 172 had attestations. That proves they weren’t altered on the way. It doesn’t prove their authors weren’t hacked.</td></tr>
+  <tr><td><strong>4. How new are its versions?</strong></td><td>List what was published recently. The newest versions have had the least time to be checked by anyone. npm’s <code>--before</code> option installs “only versions that were available on or before the given date”.</td><td>165 of the 578 were less than 30 days old, and 22 less than two days. Promptfoo itself was five days old.</td></tr>
+  <tr><td><strong>5. What can it reach when it runs?</strong></td><td>Read its privacy settings, and what the sessions it starts can do. Promptfoo “collects basic usage telemetry by default”, which <code>PROMPTFOO_DISABLE_TELEMETRY=1</code> turns off. Sharing uploads results when you use its share command or button, and <code>PROMPTFOO_DISABLE_SHARING=true</code> turns it off.</td><td>The Codex sessions it starts use your Codex settings. On our Mac those included a browser-control tool that the ChatGPT app had added. We’d have had to switch it off before a full run.</td></tr>
+  </tbody></table></div>
+  <p>Install scripts deserve a check of their own. Databricks found that “78% of compromised versions add or modify a lifecycle script”, code that runs the moment a package is installed. The version of npm we used held back the one install script it found, until we chose to allow it.</p>
+  <p><strong>What we decided.</strong> <strong>Our reading:</strong> nothing we checked was known to be bad, and a two-request trial worked. But more than a quarter of the packages were too new for anyone to have checked them, when hijacked packages are the main risk. For a course that people follow on their work computers, we chose not to run it, and deleted it. If you use it, wait two weeks after a release, install with <code>--before</code>, make the five checks, switch off what it doesn’t need, and keep it away from anything private.</p>
+  <h4>Read more</h4>
+  <ul>
+    <li><a href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo" target="_blank" rel="noopener noreferrer">OpenAI: moving from OpenAI Evals to Promptfoo</a></li>
+    <li><a href="https://developers.openai.com/api/docs/guides/evals" target="_blank" rel="noopener noreferrer">OpenAI: evals guide, with the shutdown date</a></li>
+    <li><a href="https://developers.openai.com/api/docs/guides/promptfoo-codex" target="_blank" rel="noopener noreferrer">OpenAI: get started with Promptfoo</a></li>
+    <li><a href="https://www.promptfoo.dev/docs/guides/test-agent-skills/" target="_blank" rel="noopener noreferrer">Promptfoo: test agent skills</a></li>
+    <li><a href="https://www.promptfoo.dev/docs/providers/openai-codex-sdk/" target="_blank" rel="noopener noreferrer">Promptfoo: the Codex provider, and how it detects a skill</a></li>
+    <li><a href="https://www.promptfoo.dev/docs/configuration/telemetry/" target="_blank" rel="noopener noreferrer">Promptfoo: telemetry</a></li>
+    <li><a href="https://www.promptfoo.dev/docs/usage/sharing/" target="_blank" rel="noopener noreferrer">Promptfoo: sharing</a></li>
+    <li><a href="https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software" target="_blank" rel="noopener noreferrer">OpenSSF: concise guide for evaluating open source software</a></li>
+    <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-audit" target="_blank" rel="noopener noreferrer">npm: audit and audit signatures</a></li>
+    <li><a href="https://docs.npmjs.com/cli/v11/using-npm/config" target="_blank" rel="noopener noreferrer">npm: configuration, including before</a></li>
+    <li><a href="https://osv.dev/" target="_blank" rel="noopener noreferrer">OSV.dev: open source vulnerability database</a></li>
+    <li><a href="https://www.databricks.com/blog/what-5400-malicious-npm-packages-reveal-about-software-supply-chain-risk-2026" target="_blank" rel="noopener noreferrer">Databricks: what 5,400 malicious npm packages reveal</a></li>
+  </ul>
+  <p class="fg-fineprint">Pages checked 18 December 2026. Our checks were run on one Mac on 18 December 2026, on Promptfoo 0.128.0 with the Codex SDK 0.172.0.</p>
+</details>
+
 <fg-tasks hint="Try the exercise in your own AI assistant before moving on.">
   <li>I can name the four jobs a test runner does, and which two things stay with people.</li>
   <li>I know my route: which tool can run my plan, or what I can do without one.</li>
@@ -10919,7 +10981,7 @@ Ground rules
 <footer class="app-pager">
   <button type="button" class="fg-btn app-done" data-done-for="automate-the-test-plan" aria-pressed="false">Mark step as done</button>
   <nav class="app-pager__links" aria-label="Previous and next step">
-    <a class="app-pager__link" rel="prev" href="#run-one-test"><small>Previous step</small>5.6 Watch a test plan run in Claude Code</a>
+    <a class="app-pager__link" rel="prev" href="#run-one-test"><small>Previous step</small>5.6 Test a skill in Claude</a>
     <a class="app-pager__link app-pager__link--next" rel="next" href="#failures-first"><small>Next step</small>6.1 Start from a bad draft</a>
   </nav>
 </footer>
@@ -30677,7 +30739,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
 </section>
     <footer class="app-footer">
       <p>This guide runs entirely in your browser. Your progress and notes are stored on this device only; nothing is sent from this page. Your AI assistant is a separate service with its own data, memory and retention settings.</p>
-      <p>AI Field Guide for architects, version 5.3.36. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
+      <p>AI Field Guide for architects, version 5.3.37. © 2026 Vinod Ralh. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-NC-SA 4.0</a>; software under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licence</a>.</p>
     </footer>
   </main>
 </div>
@@ -30715,7 +30777,7 @@ F4. Student Services: "How do the payment plan options compare if I start mid-ye
   </form>
 </dialog>
 
-<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.36","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"run-one-test","label":"5.6","title":"Watch a test plan run in Claude Code","part":5},{"id":"automate-the-test-plan","label":"5.7","title":"Automate the test plan","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
+<script type="application/json" id="fg-data-course">{"id":"public","title":"AI Field Guide","subtitle":"for architects","version":"5.3.37","steps":[{"id":"what-is-an-ai-assistant","label":"1.1","title":"What is an AI assistant?","part":1},{"id":"ask-your-first-question","label":"1.2","title":"Ask your first question","part":1},{"id":"four-parts-of-a-good-prompt","label":"1.3","title":"Four parts of a good prompt","part":1},{"id":"improve-by-following-up","label":"1.4","title":"Improve by following up","part":1},{"id":"review-an-entity","label":"1.5","title":"Your turn: review an entity","part":1},{"id":"keep-what-worked","label":"1.6","title":"Keep what worked","part":1},{"id":"what-is-a-skill","label":"2.1","title":"What is a skill?","part":2},{"id":"read-a-real-skill","label":"2.2","title":"Read a real skill","part":2},{"id":"make-your-first-skill","label":"2.3","title":"Make your first skill","part":2},{"id":"test-the-skill","label":"2.4","title":"Test the skill","part":2},{"id":"improve-your-skill","label":"2.5","title":"Improve your skill","part":2},{"id":"wrap-up","label":"2.6","title":"Wrap up & next steps","part":2},{"id":"why-ai-gets-it-wrong","label":"3.1","title":"Why AI gets it wrong","part":3},{"id":"tokens-not-words","label":"3.2","title":"Tokens, not words","part":3},{"id":"memory-is-finite","label":"3.3","title":"Memory is finite","part":3},{"id":"long-chats-degrade","label":"3.4","title":"Long chats degrade early","part":3},{"id":"it-predicts","label":"3.5","title":"It predicts, it doesn’t look up","part":3},{"id":"helpful-so-agreeable","label":"3.6","title":"Helpful, so agreeable","part":3},{"id":"try-it","label":"3.7","title":"Try it","part":3},{"id":"spot-the-drift","label":"3.8","title":"Spot the drift","part":3},{"id":"recover-it","label":"3.9","title":"Recover it","part":3},{"id":"wrong-answer-acceptable","label":"3.10","title":"Where is a wrong answer acceptable?","part":3},{"id":"debrief","label":"3.11","title":"Debrief and what to do","part":3},{"id":"rag-open-book","label":"4.1","title":"Closed book, open book","part":4},{"id":"rag-by-hand","label":"4.2","title":"RAG by hand","part":4},{"id":"finding-the-right-passage","label":"4.3","title":"Finding the right passage","part":4},{"id":"augment-and-generate","label":"4.4","title":"Add the passages, then generate","part":4},{"id":"when-rag-goes-wrong","label":"4.5","title":"When RAG goes wrong","part":4},{"id":"choosing-an-approach","label":"4.6","title":"RAG or something else?","part":4},{"id":"grounding-wrap-up","label":"4.7","title":"Wrap up and discuss","part":4},{"id":"would-you-ship-it","label":"5.1","title":"Would you ship it?","part":5},{"id":"test-when-it-fires","label":"5.2","title":"Test when it fires","part":5},{"id":"with-or-without","label":"5.3","title":"With or without","part":5},{"id":"score-it-blind","label":"5.4","title":"Score it blind","part":5},{"id":"build-your-eval-kit","label":"5.5","title":"Build your eval kit","part":5},{"id":"run-one-test","label":"5.6","title":"Test a skill in Claude","part":5},{"id":"automate-the-test-plan","label":"5.7","title":"Automate the test plan","part":5},{"id":"failures-first","label":"6.1","title":"Start from a bad draft","part":6},{"id":"anchor-on-a-template","label":"6.2","title":"Anchor it on a template","part":6},{"id":"harvest-the-gotchas","label":"6.3","title":"Harvest the gotchas","part":6},{"id":"build-the-adr-author","label":"6.4","title":"Build the ADR author","part":6},{"id":"is-the-author-worth-it","label":"6.5","title":"Is the author worth it?","part":6},{"id":"sort-the-checks","label":"7.1","title":"Sort the checks","part":7},{"id":"why-self-review-fails","label":"7.2","title":"Why self-review fails","part":7},{"id":"build-the-verifier","label":"7.3","title":"Build the verifier","part":7},{"id":"find-the-plant","label":"7.4","title":"Find the plant","part":7},{"id":"where-should-it-stop","label":"8.1","title":"Where should it stop?","part":8},{"id":"build-the-triage","label":"8.2","title":"Build the triage","part":8},{"id":"push-it","label":"8.3","title":"Push it","part":8},{"id":"skills-that-compete","label":"8.4","title":"Skills that compete","part":8},{"id":"pin-a-source","label":"9.1","title":"Pin a source","part":9},{"id":"build-the-advisor","label":"9.2","title":"Build the advisor","part":9},{"id":"test-the-edges","label":"9.3","title":"Test the edges","part":9},{"id":"when-the-source-changes","label":"9.4","title":"When the source changes","part":9},{"id":"script-or-judgement","label":"10.1","title":"Script or judgement?","part":10},{"id":"read-before-you-run","label":"10.2","title":"Read before you run","part":10},{"id":"run-the-lint","label":"10.3","title":"Run the lint","part":10},{"id":"script-versus-model","label":"10.4","title":"Script versus model","part":10},{"id":"skills-meet-mcp","label":"11.1","title":"Skills meet MCP","part":11},{"id":"check-the-citations","label":"11.2","title":"Check the citations","part":11},{"id":"the-poisoned-page","label":"11.3","title":"The poisoned page","part":11},{"id":"design-the-access","label":"11.4","title":"Design the access","part":11},{"id":"tier-the-work","label":"12.1","title":"Tier the work","part":12},{"id":"run-the-chain","label":"12.2","title":"Run the chain","part":12},{"id":"stamp-the-provenance","label":"12.3","title":"Stamp the provenance","part":12},{"id":"is-the-chain-worth-it","label":"12.4","title":"Is the chain worth it?","part":12},{"id":"define-good","label":"13.1","title":"Define good","part":13},{"id":"run-a-bake-off","label":"13.2","title":"Run a bake-off","part":13},{"id":"same-skill-two-assistants","label":"13.3","title":"Same skill, two assistants","part":13},{"id":"own-it","label":"13.4","title":"Own it","part":13},{"id":"spread-and-retire","label":"13.5","title":"Spread and retire","part":13},{"id":"think-first-or-ask-first","label":"14.1","title":"Think first, or ask first?","part":14},{"id":"what-to-hand-over","label":"14.2","title":"What to hand over","part":14},{"id":"when-judgement-was-handed-over","label":"14.3","title":"When judgement was handed over","part":14},{"id":"how-we-talk-about-it","label":"14.4","title":"How we talk about it","part":14},{"id":"test-the-colleague","label":"14.5","title":"Test the colleague","part":14},{"id":"can-you-tell","label":"15.1","title":"Can you tell?","part":15},{"id":"review-the-claims","label":"15.2","title":"Review the claims","part":15},{"id":"send-it-back","label":"15.3","title":"Send it back","part":15},{"id":"set-the-submission-rule","label":"15.4","title":"Set the submission rule","part":15},{"id":"use-case-clinic","label":"15.5","title":"Use-case clinic","part":15},{"id":"one-question-many-answers","label":"16.1","title":"One question, many answers","part":16},{"id":"find-the-ambiguity","label":"16.2","title":"Find the ambiguity","part":16},{"id":"fix-it-with-a-definition","label":"16.3","title":"Fix it with a definition","part":16},{"id":"check-the-query","label":"16.4","title":"Check the query","part":16},{"id":"where-definitions-live","label":"16.5","title":"Where definitions live","part":16},{"id":"find-the-assistants","label":"17.1","title":"Find the assistants","part":17},{"id":"assess-one-assistant","label":"17.2","title":"Assess one assistant","part":17},{"id":"which-assistant-answers","label":"17.3","title":"Which assistant answers?","part":17},{"id":"switch-on-buy-or-build","label":"17.4","title":"Switch on, buy or build","part":17},{"id":"describe-to-diagram","label":"18.1","title":"From description to diagram","part":18},{"id":"check-the-abstraction","label":"18.2","title":"Check the abstraction","part":18},{"id":"critique-a-capability-map","label":"18.3","title":"Critique a capability map","part":18},{"id":"keep-models-as-text","label":"18.4","title":"Keep models as text","part":18},{"id":"what-mcp-changes","label":"19.1","title":"What MCP changes","part":19},{"id":"read-the-tool-list","label":"19.2","title":"Read the tool list","part":19},{"id":"map-the-session","label":"19.3","title":"Map the session","part":19},{"id":"whose-token-is-it","label":"19.4","title":"Whose token is it?","part":19},{"id":"decide-on-a-gateway","label":"19.5","title":"Decide on a gateway","part":19},{"id":"what-changes-when-it-acts","label":"20.1","title":"What changes when it acts","part":20},{"id":"read-an-agent-run","label":"20.2","title":"Read an agent run","part":20},{"id":"what-the-benchmarks-miss","label":"20.3","title":"What the benchmarks miss","part":20},{"id":"contain-the-agent","label":"20.4","title":"Contain the agent","part":20},{"id":"register-the-agent","label":"20.5","title":"Register the agent","part":20},{"id":"place-the-controls","label":"21.1","title":"Place the controls","part":21},{"id":"choose-a-model","label":"21.2","title":"Choose a model","part":21},{"id":"cost-a-use-case","label":"21.3","title":"Cost a use case","part":21},{"id":"plan-for-retirement","label":"21.4","title":"Plan for retirement","part":21},{"id":"why-reuse-came-first","label":"22.1","title":"Why reuse came first","part":22},{"id":"what-the-studies-show","label":"22.2","title":"What the studies show","part":22},{"id":"rerun-the-decision","label":"22.3","title":"Rerun the decision","part":22},{"id":"when-generated-code-fails","label":"22.4","title":"When generated code fails","part":22},{"id":"who-runs-what-you-generate","label":"22.5","title":"Who runs what you generate?","part":22}]}</script>
 <script type="text/plain" id="fg-data-adr-author-skill">---
 name: adr-author
 description: Use when someone has made or is about to record an architecture decision and wants it written up as an ADR, even if they only give one line. Drafts one MADR 4.0 record from their decision, drivers and sources. Not for choosing between options on their behalf, comparing options without a decision, or reviewing an existing ADR.
@@ -35915,8 +35977,10 @@ customElements.define('fg-field', FgField);
 // Usage:      <fg-prompt label="First prompt">Text to copy</fg-prompt>
 //             <fg-prompt source="skill" label="SKILL.md" copy-label="Copy skill"
 //                        filename="SKILL.md"></fg-prompt>
+//             <fg-prompt source="plan" label="One message">Run this plan:</fg-prompt>
 // Attributes: label       heading shown above the text (default "Prompt")
-//             source      embedded data name to show instead of inline text
+//             source      embedded data name to show; any inline text comes first,
+//                         then a blank line, so one copy holds an instruction and a file
 //             copy-label  button text (default "Copy prompt")
 //             filename    if set, adds a button that saves the text as a file
 // Authors: Vinod Ralh, Claude Code
@@ -35926,7 +35990,8 @@ customElements.define('fg-field', FgField);
 class FgPrompt extends fg.Element {
   setup() {
     const source = this.attr('source');
-    const text = source ? fg.text(source) : this.textContent.trim();
+    const inline = this.textContent.trim();
+    const text = source ? [inline, fg.text(source)].filter(Boolean).join('\n\n') : inline;
     const filename = this.attr('filename');
     this.innerHTML = `
       <div class="fg-prompt__head">
