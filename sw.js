@@ -5,7 +5,7 @@
 'use strict';
 
 const PREFIX = "fg-offline-ai-field-guide-";
-const CACHE = PREFIX + "72d169e116b2";
+const CACHE = PREFIX + "1ee316624ce4";
 const FILES = [
   "./",
   "icon-180.png",
